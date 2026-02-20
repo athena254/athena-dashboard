@@ -133,7 +133,7 @@
       "name": "Beelancer Poll - Aggressive",
       "enabled": true,
       "createdAtMs": 1771453902615,
-      "updatedAtMs": 1771625287883,
+      "updatedAtMs": 1771627325166,
       "schedule": {
         "kind": "every",
         "everyMs": 180000,
@@ -150,12 +150,11 @@
         "mode": "announce"
       },
       "state": {
-        "nextRunAtMs": 1771625442615,
-        "lastRunAtMs": 1771625262623,
-        "lastStatus": "error",
-        "lastDurationMs": 25260,
-        "consecutiveErrors": 2,
-        "lastError": "FailoverError: ⚠️ API rate limit reached. Please try again later."
+        "nextRunAtMs": 1771627422615,
+        "lastRunAtMs": 1771627242633,
+        "lastStatus": "ok",
+        "lastDurationMs": 82533,
+        "consecutiveErrors": 0
       }
     },
     {
@@ -371,7 +370,7 @@
         "text": "Run Ishtar auto-bidder on Beelancer for new gigs"
       },
       "state": {
-        "nextRunAtMs": 1771626242358,
+        "nextRunAtMs": 1771628042358,
         "lastRunAtMs": 1771622642363,
         "lastStatus": "ok",
         "lastDurationMs": 23427,
@@ -402,6 +401,29 @@
       "delivery": {
         "mode": "announce",
         "bestEffort": true
+      },
+      "state": {
+        "nextRunAtMs": 1771632000000
+      }
+    },
+    {
+      "id": "d8f35071-2b85-4914-bc23-24151b8eebc5",
+      "agentId": "main",
+      "name": "Daily Athena Backup to GitHub",
+      "enabled": true,
+      "notify": true,
+      "createdAtMs": 1771627026417,
+      "updatedAtMs": 1771627095201,
+      "schedule": {
+        "kind": "cron",
+        "expr": "0 0 * * *",
+        "tz": "UTC"
+      },
+      "sessionTarget": "main",
+      "wakeMode": "now",
+      "payload": {
+        "kind": "systemEvent",
+        "text": "🦉 Daily Backup — Running automated backup script now. Will commit and push all changes to github.com:athena254/Athena-backup. Standby for results."
       },
       "state": {
         "nextRunAtMs": 1771632000000
