@@ -1,0 +1,51 @@
+{
+  "meta": {
+    "botName": "THEMIS",
+    "botUsername": "@themis254clawbot",
+    "agentId": "themis",
+    "description": "Council orchestrator - multi-agent deliberation"
+  },
+  "channels": {
+    "telegram": {
+      "enabled": true,
+      "dmPolicy": "pairing",
+      "botToken": "8537973261:AAE82ChF6kv1N7CMEfLI-YzzPU3LgU9rAtk",
+      "groupPolicy": "allowlist",
+      "streamMode": "partial"
+    },
+    "whatsapp": {
+      "enabled": false
+    }
+  },
+  "agents": {
+    "defaults": {
+      "model": {
+        "primary": "openrouter",
+        "fallbacks": ["qwen"]
+      },
+      "workspace": "/root/.openclaw/workspace"
+    },
+    "list": [
+      {
+        "id": "themis",
+        "default": true,
+        "name": "THEMIS",
+        "model": {
+          "primary": "openrouter",
+          "fallbacks": ["qwen"]
+        },
+        "heartbeat": {
+          "every": "0"
+        },
+        "tools": {
+          "profile": "full"
+        }
+      }
+    ]
+  },
+  "gateway": {
+    "port": 18791,
+    "mode": "local",
+    "bind": "loopback"
+  }
+}

@@ -1,0 +1,41 @@
+{
+  "version": 1,
+  "profiles": {
+    "google:default": {
+      "type": "api_key",
+      "provider": "google",
+      "key": "AIzaSyDY8Gb_Ro35OrstFJvzjyBAAuSdob1_Vk0"
+    },
+    "qwen-portal:default": {
+      "type": "oauth",
+      "provider": "qwen-portal",
+      "access": "7hIfxPf0bVw5h2iRS2Gi0dOljE-UY8eVzEGwOGxSMkrsqpl4ycS2FrmDIy2Xxs30Ks7G8Loeqo9v_20T__UJ2w",
+      "refresh": "bju5foUejJjOCD09QeX_uqV0qLjtDMa7kPh8Dy2XCLV5dWsPT5Hz8xGnuH-QMMPTEaTjy4z5euHJMOh_q3xWLQ",
+      "expires": 1771429664839
+    }
+  },
+  "lastGood": {
+    "google": "google:default",
+    "qwen-portal": "qwen-portal:default"
+  },
+  "usageStats": {
+    "google:default": {
+      "errorCount": 2,
+      "lastFailureAt": 1771408164918,
+      "lastUsed": 1771407821070,
+      "failureCounts": {
+        "rate_limit": 2
+      },
+      "cooldownUntil": 1771408464918
+    },
+    "qwen-portal:default": {
+      "lastUsed": 1771362986822,
+      "errorCount": 5,
+      "lastFailureAt": 1771416619529,
+      "failureCounts": {
+        "rate_limit": 5
+      },
+      "cooldownUntil": 1771420219529
+    }
+  }
+}

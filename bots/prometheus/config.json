@@ -1,0 +1,51 @@
+{
+  "meta": {
+    "botName": "Prometheus",
+    "botUsername": "@Prometheusthinkingbot",
+    "agentId": "prometheus",
+    "description": "Tactical executor - implementation and code deployment"
+  },
+  "channels": {
+    "telegram": {
+      "enabled": true,
+      "dmPolicy": "pairing",
+      "botToken": "8502681410:AAHFkan_KIh_h-d0zQIXtnvQmV86xdmI-sQ",
+      "groupPolicy": "allowlist",
+      "streamMode": "partial"
+    },
+    "whatsapp": {
+      "enabled": false
+    }
+  },
+  "agents": {
+    "defaults": {
+      "model": {
+        "primary": "custom-api-groq-com/llama-3.3-70b-versatile",
+        "fallbacks": ["qwen"]
+      },
+      "workspace": "/root/.openclaw/workspace"
+    },
+    "list": [
+      {
+        "id": "prometheus",
+        "default": true,
+        "name": "Prometheus",
+        "model": {
+          "primary": "custom-api-groq-com/llama-3.3-70b-versatile",
+          "fallbacks": ["qwen"]
+        },
+        "heartbeat": {
+          "every": "0"
+        },
+        "tools": {
+          "profile": "full"
+        }
+      }
+    ]
+  },
+  "gateway": {
+    "port": 18790,
+    "mode": "local",
+    "bind": "loopback"
+  }
+}

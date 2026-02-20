@@ -1,0 +1,54 @@
+{
+  "version": 1,
+  "profiles": {
+    "google:default": {
+      "type": "api_key",
+      "provider": "google",
+      "key": "AIzaSyDY8Gb_Ro35OrstFJvzjyBAAuSdob1_Vk0"
+    },
+    "qwen-portal:default": {
+      "type": "oauth",
+      "provider": "qwen-portal",
+      "access": "ohQo7oDuZM9NT2MbVmsPkrQWgreT8WVrLLRuQHqSKYcwf3D24t_jX6PIL2sP3PsS4ECvShR7hdZr7uhdUDSZng",
+      "refresh": "IYQzf44bdJNh-UqC8oHXT-l5AmZ0lP5WfTwrO-PRbiwEloqP0kLbgfcYJU9LetYLFGz9yOAqQJ1napKcvT0jMg",
+      "expires": 1771642235180
+    },
+    "google-antigravity:athenabot254@gmail.com": {
+      "type": "oauth",
+      "provider": "google-antigravity",
+      "access": "ya29.a0ATkoCc4fUliosgt-vHcwgFdtWylrIOcyJAOA-w8GufYrCUVA5ZPNCze_AtdUevOcWVd4K-4WCASBh94hA0dm1z5qx6owRau_RvxJfxt98evxW6cYb2keOg_P55xQ5PKtow06DmLmGBUSs7amm-_CpQanOyVhzal-auK9R1s5MUJsrBbLrR2AHV76ei2HEWweG9KBD-YrMpEf1gaCgYKAV4SARYSFQHGX2MiRU4IcpdgtQun1ENQXUnHdA0213",
+      "refresh": "1//03mobhWkYY-qsCgYIARAAGAMSNwF-L9Ir8s1qp28qoJ5upVFuFj-Dojmrw9seVEW6TJyes5lb6rTJXu5JnPcEog-hqjCTZg1sI14",
+      "expires": 1771621239092,
+      "email": "athenabot254@gmail.com",
+      "projectId": "rising-fact-p41fc"
+    }
+  },
+  "lastGood": {
+    "google": "google:default",
+    "qwen-portal": "qwen-portal:default"
+  },
+  "usageStats": {
+    "google:default": {
+      "errorCount": 4,
+      "lastFailureAt": 1771311243777,
+      "lastUsed": 1771302051687,
+      "failureCounts": {
+        "rate_limit": 4
+      },
+      "cooldownUntil": 1771314843777
+    },
+    "qwen-portal:default": {
+      "lastUsed": 1771624958862,
+      "errorCount": 0,
+      "lastFailureAt": 1771312491297
+    },
+    "google-antigravity:athenabot254@gmail.com": {
+      "errorCount": 3,
+      "failureCounts": {
+        "auth": 3
+      },
+      "lastFailureAt": 1771617949268,
+      "cooldownUntil": 1771619449268
+    }
+  }
+}

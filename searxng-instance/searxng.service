@@ -1,0 +1,23 @@
+[Unit]
+Description=SearXNG Privacy Search Engine
+After=network.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=root
+WorkingDirectory=/root/.openclaw/searxng-install
+Environment="PATH=/root/.openclaw/searxng-install/local/py3/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin"
+Environment="SEARXNG_SETTINGS_PATH=/root/.openclaw/searxng-instance/settings.yml"
+ExecStart=/root/.openclaw/searxng-install/local/py3/bin/python -m searx.webapp
+Restart=always
+RestartSec=5
+StandardOutput=append:/root/.openclaw/searxng-instance/searxng.log
+StandardError=append:/root/.openclaw/searxng-instance/searxng.log
+
+# Security hardening (optional but recommended)
+NoNewPrivileges=true
+PrivateTmp=true
+
+[Install]
+WantedBy=multi-user.target

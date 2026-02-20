@@ -1,0 +1,1 @@
+{"ts":1771567200321,"jobId":"cc909dc2-bbb8-4ac2-a144-abf28d79a356","action":"finished","status":"error","error":"Error: Unknown model: anthropic/glm","sessionId":"bf4ea185-130d-4ed2-8f19-320d94c7c628","sessionKey":"agent:main:cron:cc909dc2-bbb8-4ac2-a144-abf28d79a356:run:bf4ea185-130d-4ed2-8f19-320d94c7c628","runAtMs":1771567200009,"durationMs":301,"nextRunAtMs":1771653600000}

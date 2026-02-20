@@ -1,0 +1,51 @@
+{
+  "meta": {
+    "botName": "Athena",
+    "botUsername": "@hftvffybgyugb_bot",
+    "agentId": "main",
+    "description": "Main orchestrator - general tasks and delegation"
+  },
+  "channels": {
+    "telegram": {
+      "enabled": true,
+      "dmPolicy": "pairing",
+      "botToken": "8540710710:AAFiRxuMNc3ejvYYYju9fmECdBO5E5rYjfY",
+      "groupPolicy": "allowlist",
+      "streamMode": "partial"
+    },
+    "whatsapp": {
+      "enabled": false
+    }
+  },
+  "agents": {
+    "defaults": {
+      "model": {
+        "primary": "GLM5",
+        "fallbacks": ["gemini"]
+      },
+      "workspace": "/root/.openclaw/workspace"
+    },
+    "list": [
+      {
+        "id": "main",
+        "default": true,
+        "name": "Athena",
+        "model": {
+          "primary": "GLM5",
+          "fallbacks": ["gemini"]
+        },
+        "heartbeat": {
+          "every": "0"
+        },
+        "subagents": {
+          "allowAgents": ["researcher", "coder", "finance", "butler", "themis", "prometheus"]
+        }
+      }
+    ]
+  },
+  "gateway": {
+    "port": 18789,
+    "mode": "local",
+    "bind": "loopback"
+  }
+}

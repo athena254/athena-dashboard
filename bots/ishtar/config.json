@@ -1,0 +1,34 @@
+{
+  "name": "ishtar",
+  "role": "The Oracle — Persistent life-long intelligence partner",
+  "model": "glm-5-fp8",
+  "fallback": "custom-integrate-api-nvidia-com/qwen/qwen3.5-397b-a17b",
+  "tools": "full",
+  "apiLimits": {
+    "primary": "unlimited",
+    "fallback": "check-reference"
+  },
+  "monitoring": {
+    "enabled": true,
+    "alertThresholds": [80, 90, 100]
+  },
+  "promptOptimization": {
+    "enabled": true,
+    "minRating": 4.5
+  },
+  "contextManagement": {
+    "hourlyUpdate": true,
+    "pruneOld": true
+  },
+  "memorySystem": {
+    "episodic": "all-conversations",
+    "semantic": "memory/ISHTAR-knowledge.md",
+    "procedural": "learned-workflows",
+    "identity": "user-goals-values"
+  },
+  "paiIntegration": {
+    "repo": "/root/.openclaw/workspace/Personal_AI_Infrastructure/",
+    "version": "v3.0",
+    "skillsAdaptation": "in-progress"
+  }
+}

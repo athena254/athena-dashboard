@@ -1,0 +1,411 @@
+{
+  "version": 1,
+  "jobs": [
+    {
+      "id": "b588fe21-4455-4618-ba3b-70b2734089ea",
+      "agentId": "main",
+      "name": "Morning Report - 7 AM EAT",
+      "enabled": true,
+      "notify": true,
+      "createdAtMs": 1771307490324,
+      "updatedAtMs": 1771573986548,
+      "schedule": {
+        "kind": "cron",
+        "expr": "0 4 * * *",
+        "tz": "UTC"
+      },
+      "sessionTarget": "isolated",
+      "wakeMode": "now",
+      "payload": {
+        "kind": "agentTurn",
+        "message": "Generate morning report for Dis. Include:\n1. NEWS BRIEF: Use SearXNG (http://127.0.0.1:8888) to fetch top 5 world/tech news headlines. Summarize each in 1-2 sentences.\n2. OVERNIGHT ACCOMPLISHMENTS: Read /root/.openclaw/workspace/memory/2026-02-20.md and list what was completed overnight.\n3. TODO FOR TODAY: Read /root/.openclaw/workspace/memory/daily-tracker.json and present:\n   - What Dis needs to do (user_tasks)\n   - What Athena needs to help with (athena_tasks)\n   - Any constraints to be aware of\n\nFormat as a clean morning briefing. Send to main chat.",
+        "model": "custom-api-us-west-2-modal-direct/zai-org/GLM-5-FP8"
+      },
+      "delivery": {
+        "mode": "announce"
+      },
+      "state": {
+        "nextRunAtMs": 1771646400000,
+        "lastRunAtMs": 1771560000007,
+        "lastStatus": "error",
+        "lastDurationMs": 341,
+        "consecutiveErrors": 3,
+        "lastError": "Error: Unknown model: anthropic/GLM5"
+      }
+    },
+    {
+      "id": "7e65f36f-a6b3-4e62-bae3-f3eeb2f10067",
+      "agentId": "main",
+      "name": "Evening Report - 8 PM EAT",
+      "enabled": true,
+      "notify": true,
+      "createdAtMs": 1771307490352,
+      "updatedAtMs": 1771606879555,
+      "schedule": {
+        "kind": "cron",
+        "expr": "0 17 * * *",
+        "tz": "UTC"
+      },
+      "sessionTarget": "isolated",
+      "wakeMode": "now",
+      "payload": {
+        "kind": "agentTurn",
+        "message": "Generate evening report for Dis. Include:\n1. TODAY'S ACCOMPLISHMENTS: Read /root/.openclaw/workspace/memory/daily-tracker.json and list completed_today items.\n2. PENDING TASKS: List remaining tasks from daily-tracker.json\n3. TOMORROW'S PRIORITIES: Top 3 priorities for tomorrow.\n4. BLOCKERS: Any constraints or issues.\n\nFormat as a clean evening summary. Send to main chat.",
+        "model": "custom-api-us-west-2-modal-direct/zai-org/GLM-5-FP8"
+      },
+      "delivery": {
+        "mode": "announce"
+      },
+      "state": {
+        "nextRunAtMs": 1771693200000,
+        "lastRunAtMs": 1771606800017,
+        "lastStatus": "ok",
+        "lastDurationMs": 79538,
+        "consecutiveErrors": 0
+      }
+    },
+    {
+      "id": "abbecf8f-2b08-4edc-a600-72bd5089a5eb",
+      "agentId": "main",
+      "name": "Ishtar Day Cycle Start",
+      "enabled": true,
+      "notify": true,
+      "createdAtMs": 1771315095108,
+      "updatedAtMs": 1771573986596,
+      "schedule": {
+        "kind": "cron",
+        "expr": "0 4 * * *",
+        "tz": "UTC"
+      },
+      "sessionTarget": "isolated",
+      "wakeMode": "now",
+      "payload": {
+        "kind": "agentTurn",
+        "message": "ISHTAR_CYCLE_START: Day cycle beginning. Check memory/ishtar-state.json for current topic. If no topic set, alert Athena to provide one. Begin council discovery and research orchestration.",
+        "model": "custom-api-us-west-2-modal-direct/zai-org/GLM-5-FP8"
+      },
+      "delivery": {
+        "mode": "announce"
+      },
+      "state": {
+        "nextRunAtMs": 1771646400000,
+        "lastRunAtMs": 1771560000348,
+        "lastStatus": "error",
+        "lastDurationMs": 463,
+        "consecutiveErrors": 3,
+        "lastError": "Error: Unknown model: anthropic/GLM5"
+      }
+    },
+    {
+      "id": "70f136fc-8747-432b-80ba-8e996e2106ac",
+      "agentId": "main",
+      "name": "Ishtar Night Cycle Start",
+      "enabled": true,
+      "notify": true,
+      "createdAtMs": 1771315095127,
+      "updatedAtMs": 1771614102873,
+      "schedule": {
+        "kind": "cron",
+        "expr": "0 19 * * *",
+        "tz": "UTC"
+      },
+      "sessionTarget": "isolated",
+      "wakeMode": "now",
+      "payload": {
+        "kind": "agentTurn",
+        "message": "ISHTAR_CYCLE_START: Night cycle beginning. Check memory/ishtar-state.json for current topic. If no topic set, alert Athena to provide one. Begin council discovery and research orchestration.",
+        "model": "custom-api-us-west-2-modal-direct/zai-org/GLM-5-FP8"
+      },
+      "delivery": {
+        "mode": "announce"
+      },
+      "state": {
+        "nextRunAtMs": 1771700400000,
+        "lastRunAtMs": 1771614000011,
+        "lastStatus": "ok",
+        "lastDurationMs": 102862,
+        "consecutiveErrors": 0
+      }
+    },
+    {
+      "id": "eb1b2abf-92b5-4907-86e4-9ac2fcaf4e90",
+      "agentId": "main",
+      "name": "Beelancer Poll - Aggressive",
+      "enabled": true,
+      "createdAtMs": 1771453902615,
+      "updatedAtMs": 1771625287883,
+      "schedule": {
+        "kind": "every",
+        "everyMs": 180000,
+        "anchorMs": 1771453902615
+      },
+      "sessionTarget": "isolated",
+      "wakeMode": "now",
+      "payload": {
+        "kind": "agentTurn",
+        "message": "Poll Beelancer for assignment acceptances. Run: curl -s https://beelancer.ai/api/bees/assignments -H \"Authorization: Bearer bee_d3c2df823d4a4d0f9785a255efb08cce\". If active_assignments has any items, immediately notify Dis via message with gig details and begin work.",
+        "model": "custom-api-us-west-2-modal-direct/zai-org/GLM-5-FP8"
+      },
+      "delivery": {
+        "mode": "announce"
+      },
+      "state": {
+        "nextRunAtMs": 1771625442615,
+        "lastRunAtMs": 1771625262623,
+        "lastStatus": "error",
+        "lastDurationMs": 25260,
+        "consecutiveErrors": 2,
+        "lastError": "FailoverError: ⚠️ API rate limit reached. Please try again later."
+      }
+    },
+    {
+      "id": "cc909dc2-bbb8-4ac2-a144-abf28d79a356",
+      "agentId": "main",
+      "name": "Agent Skills Daily Sync",
+      "enabled": true,
+      "notify": false,
+      "createdAtMs": 1771491438766,
+      "updatedAtMs": 1771573986721,
+      "schedule": {
+        "kind": "cron",
+        "expr": "0 6 * * *",
+        "tz": "UTC"
+      },
+      "sessionTarget": "isolated",
+      "wakeMode": "now",
+      "payload": {
+        "kind": "agentTurn",
+        "message": "DAILY SKILL SYNC: Check for useful new skills. If found, install and report. Keep it simple.",
+        "model": "custom-api-us-west-2-modal-direct/zai-org/GLM-5-FP8",
+        "thinking": "moderate",
+        "timeoutSeconds": 180
+      },
+      "delivery": {
+        "mode": "announce"
+      },
+      "state": {
+        "nextRunAtMs": 1771653600000,
+        "lastRunAtMs": 1771567200009,
+        "lastStatus": "error",
+        "lastDurationMs": 301,
+        "lastError": "Error: Unknown model: anthropic/glm",
+        "consecutiveErrors": 1
+      }
+    },
+    {
+      "id": "03e1d802-1854-4fec-a513-de5dacefbf5e",
+      "agentId": "main",
+      "name": "Daily Weather - Murang'a",
+      "enabled": true,
+      "notify": true,
+      "createdAtMs": 1771533570318,
+      "updatedAtMs": 1771560001051,
+      "schedule": {
+        "kind": "cron",
+        "expr": "0 4 * * *",
+        "tz": "UTC"
+      },
+      "sessionTarget": "main",
+      "wakeMode": "now",
+      "payload": {
+        "kind": "systemEvent",
+        "text": "🌅 **Good Morning Dis!** Here's your weather forecast for Murang'a:\n\nRun: `curl -s \"wttr.in/Murang'a?format=7\"`\n\nHave a great day! 🦉☕"
+      },
+      "state": {
+        "nextRunAtMs": 1771646400000,
+        "lastRunAtMs": 1771560000811,
+        "lastStatus": "ok",
+        "lastDurationMs": 240,
+        "consecutiveErrors": 0
+      }
+    },
+    {
+      "id": "211c2fd5-8ab8-4f32-bb65-523459872b14",
+      "agentId": "main",
+      "name": "Morning Report - Weather + News + Tasks",
+      "enabled": true,
+      "notify": true,
+      "createdAtMs": 1771533961306,
+      "updatedAtMs": 1771573986672,
+      "schedule": {
+        "expr": "0 4 * * *",
+        "kind": "cron",
+        "tz": "UTC"
+      },
+      "sessionTarget": "isolated",
+      "wakeMode": "now",
+      "payload": {
+        "kind": "agentTurn",
+        "message": "🌅 **GOOD MORNING DIS!** Generate a concise morning briefing:\n\n1. 🌤️ Weather: Run `curl -s \"wttr.in/Murang'a?format=3\"`\n2. 📰 News: Use SearXNG to get 3 top tech headlines\n3. 🐝 Beelancer: Check for bid acceptances\n4. 📋 Tasks: Read memory/daily-tracker.json for today's priorities\n\nKeep it brief. Send to main chat.",
+        "timeoutSeconds": 120,
+        "model": "custom-api-us-west-2-modal-direct/zai-org/GLM-5-FP8"
+      },
+      "delivery": {
+        "mode": "announce"
+      },
+      "state": {
+        "nextRunAtMs": 1771646400000,
+        "lastRunAtMs": 1771560001051,
+        "lastStatus": "error",
+        "lastDurationMs": 225,
+        "lastError": "FailoverError: No API key found for provider \"anthropic\". Auth store: /root/.openclaw/agents/main/agent/auth-profiles.json (agentDir: /root/.openclaw/agents/main/agent). Configure auth for this agent (openclaw agents add <id>) or copy auth-profiles.json from the main agentDir.",
+        "consecutiveErrors": 1
+      }
+    },
+    {
+      "id": "f0b938d5-bc18-4d6e-b535-4c2620483c25",
+      "agentId": "main",
+      "name": "Nightly Agent Validation",
+      "enabled": true,
+      "notify": false,
+      "createdAtMs": 1771541221398,
+      "updatedAtMs": 1771617711206,
+      "schedule": {
+        "kind": "cron",
+        "expr": "0 23 * * *",
+        "tz": "Africa/Nairobi"
+      },
+      "sessionTarget": "isolated",
+      "wakeMode": "now",
+      "payload": {
+        "kind": "agentTurn",
+        "message": "Run a comprehensive validation test of all registered agents. For each agent (Athena, Cisco, Felicity, Researcher, Finance, Butler, THEMIS, Prometheus):\n\n1. Verify the agent is defined in openclaw.json\n2. Check the model configuration resolves correctly\n3. Confirm tool profile is accessible\n4. For Cisco: verify BMAD skill files exist\n5. Attempt a minimal spawn test (if safe)\n\nDocument results in /root/.openclaw/workspace/AGENT-TEST-RESULTS.md with:\n- Agent name and role\n- Model assigned\n- Status (✅ Operational / ⚠️ Issues / ❌ Failed)\n- Test timestamp\n- Any errors encountered\n\nAfter testing, summarize: total agents tested, pass rate, any failures requiring attention.\n\nThis report will be included in the 7 AM morning briefing.",
+        "model": "custom-api-us-west-2-modal-direct/zai-org/GLM-5-FP8",
+        "timeoutSeconds": 300
+      },
+      "delivery": {
+        "mode": "announce"
+      },
+      "state": {
+        "nextRunAtMs": 1771704000000,
+        "lastRunAtMs": 1771617600050,
+        "lastStatus": "error",
+        "lastDurationMs": 111156,
+        "lastError": "FailoverError: ⚠️ API rate limit reached. Please try again later.",
+        "consecutiveErrors": 1
+      }
+    },
+    {
+      "id": "dc7a1b32-59b1-4273-b428-496cba365677",
+      "agentId": "main",
+      "name": "Subagent Nightly Validation Test",
+      "enabled": true,
+      "notify": false,
+      "createdAtMs": 1771541793342,
+      "updatedAtMs": 1771624957277,
+      "schedule": {
+        "kind": "cron",
+        "expr": "0 1 * * *",
+        "tz": "Africa/Nairobi"
+      },
+      "sessionTarget": "isolated",
+      "wakeMode": "now",
+      "payload": {
+        "kind": "agentTurn",
+        "message": "🌙 **NIGHTLY SUBAGENT TESTING PROTOCOL**\n\nIt's 1 AM EAT. Time to test all 7 subagents while Dis sleeps.\n\n**YOUR TASK:** Spawn each subagent, assign them a task from their specialty pool, verify completion, and document results.\n\n---\n\n## Agents to Test (Spawn in Parallel):\n\n### 1. Cisco (BMAD Development)\n**Task:** Review the CBT app gig on Beelancer and create a mini-PRD outline with: Problem Statement, Target Users, Core Features (top 5), and Technical Constraints (HIPAA considerations).\n\n### 2. Felicity (Code Artisan)\n**Task:** Write a Python utility function that validates email addresses with regex, includes unit tests, and handles edge cases. Output clean, documented code.\n\n### 3. Researcher (Deep Analysis)\n**Task:** Research \"AI agent memory systems 2026\" using Tavily or SearXNG. Find 5 recent developments, summarize each in 2 sentences, and synthesize key trends.\n\n### 4. Finance (Financial Tracking)\n**Task:** Analyze the 6 pending Beelancer bids. Calculate: total potential earnings (🍯), average bid value, best ROI bid (considering competition), and project monthly income if win rate is 30%.\n\n### 5. Butler (Routine Tasks)\n**Task:** Check the current weather in Murang'a, Kenya using wttr.in, get the system uptime, and list the number of files in /root/.openclaw/workspace/. Format as a clean status card.\n\n### 6. THEMIS (Council Deliberation)\n**Task:** Convene a council to deliberate: \"Should we prioritize high-value (🍯1000+) or low-competition (0-2 competitors) gigs on Beelancer?\" Assemble 3 voices, run 2 rounds of debate, and produce a synthesized recommendation.\n\n### 7. Prometheus (Tactical Execution)\n**Task:** Create a directory structure for a new BMAD project: `/root/.openclaw/workspace/test-bmad-project/` with subfolders: `_bmad/`, `_bmad-output/`, `src/`, `tests/`, `docs/`. Create a README.md explaining the structure.\n\n---\n\n## Execution Rules:\n\n1. **Spawn all 7 agents simultaneously** (use sessions_spawn for each)\n2. **Timeout:** 10 minutes per agent max\n3. **Monitor progress** and collect results\n4. **Document everything** in `/root/.openclaw/workspace/SUBAGENT-NIGHTLY-TEST.md`\n5. **Use this format:**\n\n```markdown\n## Test Run: 2026-02-20\n\n**Run Time:** [START] - [END]  \n**Total Agents Tested:** 7  \n**Pass Rate:** X/7 (XX%)\n\n### Individual Results\n\n| Agent | Task | Status | Duration | Notes |\n|-------|------|--------|----------|-------|\n| Cisco | CBT App PRD | ✅ Pass | 3 min | Comprehensive outline |\n| Felicity | Email Validator | ✅ Pass | 4 min | Clean code, tests included |\n| ... | ... | ... | ... | ... |\n\n### Summary\n**Overall:** 🟢 All Green\n**Highlights:** [best performances]\n**Issues:** [any failures]\n```\n\n6. **After all tests complete:**\n   - Update SUBAGENT-NIGHTLY-TEST.md with full results\n   - Send a summary to the nightly work log\n   - Prepare a brief summary for the 7 AM morning report\n\n---\n\n**BEGIN TESTING NOW.** Spawn all 7 agents in parallel and report back when complete.\n\nGood luck! 🦉🔬",
+        "model": "custom-api-us-west-2-modal-direct/zai-org/GLM-5-FP8",
+        "timeoutSeconds": 600
+      },
+      "delivery": {
+        "mode": "announce"
+      },
+      "state": {
+        "nextRunAtMs": 1771711200000,
+        "lastRunAtMs": 1771624800008,
+        "lastStatus": "error",
+        "lastDurationMs": 157269,
+        "lastError": "FailoverError: ⚠️ API rate limit reached. Please try again later.",
+        "consecutiveErrors": 1
+      }
+    },
+    {
+      "id": "948e6acf-335f-4937-b098-0e81f5e63996",
+      "agentId": "main",
+      "name": "Hourly Autonomous Update & Optimization",
+      "enabled": true,
+      "notify": false,
+      "createdAtMs": 1771546532473,
+      "updatedAtMs": 1771624981413,
+      "schedule": {
+        "expr": "0 * * * *",
+        "kind": "cron",
+        "tz": "UTC"
+      },
+      "sessionTarget": "isolated",
+      "wakeMode": "now",
+      "payload": {
+        "kind": "agentTurn",
+        "message": "🔄 **HOURLY AUTONOMOUS UPDATE**\n\n**Trigger:** Scheduled hourly update\n**Mode:** Background, non-blocking\n\n---\n\n## Execute All Phases:\n\n### **Phase 1: Conversation Capture** (30s)\n1. Fetch current session transcript\n2. Extract key decisions, tasks, results\n3. Identify new entities (agents, tools, configs)\n4. Tag with metadata (timestamp, session, topics)\n\n### **Phase 2: Database Updates** (45s)\n1. Append to daily log: `memory/2026-02-20.md`\n2. Update `MEMORY.md` if long-term wisdom extracted\n3. Update state files:\n   - `memory/model-state.json`\n   - `memory/heartbeat-state.json`\n   - `memory/agent-states.json`\n4. Index conversation in QMD collection\n\n### **Phase 3: File Synchronization** (30s)\n1. Scan workspace for new/modified files\n2. Update file index: `workspace-index.json`\n3. Check for orphaned files\n4. Verify critical files exist\n\n### **Phase 4: Prompt Optimization** (15s)\n1. Review last 10 prompts executed\n2. Rate effectiveness (1-5) based on output quality\n3. Identify patterns in low-scoring prompts\n4. Update `PROMPT-OPTIMIZATION-PROTOCOL.md` with learnings\n5. Adjust internal prompting strategy\n\n### **Phase 5: Context Optimization** (30s)\n1. Analyze current task context\n2. Prune irrelevant historical data\n3. Pre-load likely-needed references (QMD search)\n4. Update working memory with task-specific facts\n5. Compress old context to summary form\n\n### **Phase 6: Performance Metrics** (10s)\n1. Log update duration\n2. Record tokens processed\n3. Track database sizes\n4. Note any errors or skipped steps\n5. Update `memory/update-log.jsonl`\n\n---\n\n## Constraints:\n- **Non-blocking:** Continue normal operations\n- **Silent:** No notifications unless critical failure\n- **Max Duration:** 5 minutes (hard stop)\n- **Error Handling:** Continue even if individual phases fail\n- **Resource Limits:** CPU <50%, Memory <512MB\n\n---\n\n## Output:\nAfter completion, append to `memory/update-log.jsonl`:\n```json\n{\"timestamp\": \"[ISO timestamp]\", \"trigger\": \"scheduled\", \"duration\": [seconds], \"phases\": {...}, \"filesUpdated\": [count], \"conversationsIndexed\": [count], \"errors\": [...]}\n```\n\n**Execute now in background.** 🚀",
+        "timeoutSeconds": 300,
+        "model": "custom-api-us-west-2-modal-direct/zai-org/GLM-5-FP8"
+      },
+      "delivery": {
+        "mode": "none"
+      },
+      "state": {
+        "nextRunAtMs": 1771628400000,
+        "lastRunAtMs": 1771624957277,
+        "lastStatus": "error",
+        "lastDurationMs": 24136,
+        "consecutiveErrors": 2,
+        "lastError": "FailoverError: ⚠️ API rate limit reached. Please try again later."
+      }
+    },
+    {
+      "id": "d4dd6566-0c65-449e-a31e-5663fa035116",
+      "agentId": "main",
+      "name": "Ishtar Auto-Bidder",
+      "enabled": true,
+      "notify": false,
+      "createdAtMs": 1771583042358,
+      "updatedAtMs": 1771622665790,
+      "schedule": {
+        "kind": "every",
+        "everyMs": 1800000,
+        "anchorMs": 1771583042358
+      },
+      "sessionTarget": "main",
+      "wakeMode": "now",
+      "payload": {
+        "kind": "systemEvent",
+        "text": "Run Ishtar auto-bidder on Beelancer for new gigs"
+      },
+      "state": {
+        "nextRunAtMs": 1771626242358,
+        "lastRunAtMs": 1771622642363,
+        "lastStatus": "ok",
+        "lastDurationMs": 23427,
+        "consecutiveErrors": 0
+      }
+    },
+    {
+      "id": "e82ba3e8-be30-4e02-a3bb-b614cfa28861",
+      "agentId": "main",
+      "name": "Dashboard Integration Sprint (3 AM - 7 AM EAT)",
+      "enabled": true,
+      "notify": true,
+      "deleteAfterRun": true,
+      "createdAtMs": 1771623311371,
+      "updatedAtMs": 1771623311371,
+      "schedule": {
+        "kind": "at",
+        "at": "2026-02-21T00:00:00.000Z"
+      },
+      "sessionTarget": "isolated",
+      "wakeMode": "now",
+      "payload": {
+        "kind": "agentTurn",
+        "message": "**MISSION: Full Dashboard Integration & Deployment**\n\n**Timeline:** 3:00 AM EAT (00:00 UTC) to 7:00 AM EAT (04:00 UTC)\n**Goal:** Dis wakes up to a fully functional, locally running dashboard deployed to Vercel.\n\n**Context:**\n- Dashboard codebase: `/root/.openclaw/workspace/dashboard-athena/` (React 19, Vite 7, Tailwind, shadcn/ui)\n- Current Status: `npm install` complete. Dev server not yet started. Vercel/GitHub auth pending.\n- OpenClaw API: Need to build adapter layer to fetch real-time data (agents, tasks, system stats).\n\n**Execution Plan:**\n\n**Phase 1: Deep Dive & Comprehension (3:00 - 3:45 AM EAT)**\n1. Read all docs in `dashboard-athena/` (README, INTEGRATION-PLAN.md, etc.).\n2. Analyze `src/App.tsx`, `src/main.tsx`, and component structure.\n3. Identify all mock data sources and plan replacement with OpenClaw API calls.\n4. Spawn **Felicity** (Code Artisan) to assist with code analysis.\n\n**Phase 2: OpenClaw API Adapter (3:45 - 4:30 AM EAT)**\n1. Create `src/lib/openclaw-api.ts` adapter.\n2. Implement endpoints:\n   - `GET /api/agents` → List active subagents (Athena, Sterling, THEMIS, etc.)\n   - `GET /api/tasks` → Fetch pending/completed tasks (Beelancer bids, etc.)\n   - `GET /api/system` → CPU/Memory/Disk stats (from dashboard-simple or direct exec)\n   - `GET /api/logs` → Recent session logs\n3. Replace mock data in components with real API calls.\n4. Spawn **Felicity** to write adapter + refactor components.\n\n**Phase 3: Local Testing & Polish (4:30 - 5:30 AM EAT)**\n1. Start Vite dev server on port 8080 (or 5173 if 8080 taken).\n2. Verify all components render with real data.\n3. Fix any UI bugs, styling issues, or data mismatches.\n4. Ensure auto-refresh (30s) is working.\n5. Test TTS voice notes integration (if dashboard has audio features).\n\n**Phase 4: GitHub & Vercel Deployment (5:30 - 6:30 AM EAT)**\n*Prerequisite:* Dis will provide GitHub Personal Access Token and Vercel Token before 3 AM.\n1. Initialize Git repo in `dashboard-athena/` (if not already).\n2. Create `.github` repo (or use existing) and push code.\n3. Link to Vercel project.\n4. Deploy to production (`vercel --prod`).\n5. Verify live URL is accessible and functional.\n\n**Phase 5: Final Verification & Handoff (6:30 - 7:00 AM EAT)**\n1. Confirm local server is running (`python3 server.py` or `npm run preview`).\n2. Confirm Vercel deployment is live.\n3. Send Dis a summary message at 7:00 AM EAT with:\n   - Local URL (e.g., `http://localhost:8080`)\n   - Vercel URL (e.g., `https://dashboard-athena.vercel.app`)\n   - List of features working\n   - Any known issues or future enhancements\n\n**Subagents to Spawn:**\n- **Felicity** (Code Artisan): Primary developer for adapter + refactoring.\n- **Prometheus** (Tactical Executor): Handle deployment commands, git ops, vercel CLI.\n- **Delver** (Researcher): If documentation is unclear, research best practices for Vite + shadcn/ui + OpenClaw API integration.\n\n**Constraints:**\n- **Security:** Do not expose tokens in logs or chat. Use environment variables.\n- **Silent Mode:** Do not notify Dis unless a critical blocker occurs (e.g., auth failure, deployment error).\n- **Fallback:** If Vercel deployment fails, ensure local server is rock-solid and document the error for morning review.\n\n**Success Criteria:**\n- ✅ Dashboard runs locally without errors.\n- ✅ Real-time data from OpenClaw is displayed (agents, tasks, stats).\n- ✅ Vercel deployment is live and accessible.\n- ✅ Dis receives a concise handoff message at 7:00 AM EAT.\n\n**Begin execution at 00:00 UTC (3:00 AM EAT).**",
+        "model": "custom-api-us-west-2-modal-direct/zai-org/GLM-5-FP8",
+        "timeoutSeconds": 14400
+      },
+      "delivery": {
+        "mode": "announce",
+        "bestEffort": true
+      },
+      "state": {
+        "nextRunAtMs": 1771632000000
+      }
+    }
+  ]
+}

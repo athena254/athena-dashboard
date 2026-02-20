@@ -1,0 +1,31 @@
+{
+  "bots": [
+    {
+      "name": "Athena",
+      "botToken": "8540710710:AAFiRxuMNc3ejvYYYju9fmECdBO5E5rYjfY",
+      "username": "@hftvffybgyugb_bot",
+      "agentId": "main",
+      "sessionTarget": "main",
+      "description": "Main orchestrator - general tasks, delegation to subagents",
+      "enabled": true
+    },
+    {
+      "name": "Prometheus",
+      "botToken": "8502681410:AAHFkan_KIh_h-d0zQIXtnvQmV86xdmI-sQ",
+      "username": "@Prometheusthinkingbot",
+      "agentId": "prometheus",
+      "sessionTarget": "isolated",
+      "description": "Tactical executor - implementation, code deployment, API integrations",
+      "enabled": true
+    },
+    {
+      "name": "THEMIS",
+      "botToken": "8537973261:AAE82ChF6kv1N7CMEfLI-YzzPU3LgU9rAtk",
+      "username": "@themis254clawbot",
+      "agentId": "themis",
+      "sessionTarget": "isolated",
+      "description": "Council orchestrator - multi-agent deliberation, complex decisions",
+      "enabled": true
+    }
+  ]
+}
