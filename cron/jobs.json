@@ -8,7 +8,7 @@
       "enabled": true,
       "notify": true,
       "createdAtMs": 1771307490324,
-      "updatedAtMs": 1771573986548,
+      "updatedAtMs": 1771627633838,
       "schedule": {
         "kind": "cron",
         "expr": "0 4 * * *",
@@ -18,7 +18,7 @@
       "wakeMode": "now",
       "payload": {
         "kind": "agentTurn",
-        "message": "Generate morning report for Dis. Include:\n1. NEWS BRIEF: Use SearXNG (http://127.0.0.1:8888) to fetch top 5 world/tech news headlines. Summarize each in 1-2 sentences.\n2. OVERNIGHT ACCOMPLISHMENTS: Read /root/.openclaw/workspace/memory/2026-02-20.md and list what was completed overnight.\n3. TODO FOR TODAY: Read /root/.openclaw/workspace/memory/daily-tracker.json and present:\n   - What Dis needs to do (user_tasks)\n   - What Athena needs to help with (athena_tasks)\n   - Any constraints to be aware of\n\nFormat as a clean morning briefing. Send to main chat.",
+        "message": "Generate morning report for Dis. Include:\n1. NEWS BRIEF: Use SearXNG (http://127.0.0.1:8888) to fetch top 5 world/tech news headlines. Summarize each in 1-2 sentences.\n2. OVERNIGHT ACCOMPLISHMENTS: Read /root/.openclaw/workspace/memory/2026-02-20.md and list what was completed overnight.\n3. TODO FOR TODAY: Read /root/.openclaw/workspace/memory/daily-tracker.json and present:\n - What Dis needs to do (user_tasks)\n - What Athena needs to help with (athena_tasks)\n - Any constraints to be aware of\n\nFormat as a clean morning briefing. Send to main chat.",
         "model": "custom-api-us-west-2-modal-direct/zai-org/GLM-5-FP8"
       },
       "delivery": {
@@ -71,7 +71,7 @@
       "enabled": true,
       "notify": true,
       "createdAtMs": 1771315095108,
-      "updatedAtMs": 1771573986596,
+      "updatedAtMs": 1771627646271,
       "schedule": {
         "kind": "cron",
         "expr": "0 4 * * *",
@@ -133,7 +133,7 @@
       "name": "Beelancer Poll - Aggressive",
       "enabled": true,
       "createdAtMs": 1771453902615,
-      "updatedAtMs": 1771627325166,
+      "updatedAtMs": 1771627645629,
       "schedule": {
         "kind": "every",
         "everyMs": 180000,
@@ -150,11 +150,12 @@
         "mode": "announce"
       },
       "state": {
-        "nextRunAtMs": 1771627422615,
-        "lastRunAtMs": 1771627242633,
+        "nextRunAtMs": 1771627782615,
+        "lastRunAtMs": 1771627602624,
         "lastStatus": "ok",
-        "lastDurationMs": 82533,
-        "consecutiveErrors": 0
+        "lastDurationMs": 43005,
+        "consecutiveErrors": 0,
+        "runningAtMs": 1771627782621
       }
     },
     {
@@ -164,7 +165,7 @@
       "enabled": true,
       "notify": false,
       "createdAtMs": 1771491438766,
-      "updatedAtMs": 1771573986721,
+      "updatedAtMs": 1771627660400,
       "schedule": {
         "kind": "cron",
         "expr": "0 6 * * *",
@@ -258,17 +259,17 @@
       "enabled": true,
       "notify": false,
       "createdAtMs": 1771541221398,
-      "updatedAtMs": 1771617711206,
+      "updatedAtMs": 1771627734197,
       "schedule": {
+        "expr": "0 23 * * 0,3,6",
         "kind": "cron",
-        "expr": "0 23 * * *",
         "tz": "Africa/Nairobi"
       },
       "sessionTarget": "isolated",
       "wakeMode": "now",
       "payload": {
         "kind": "agentTurn",
-        "message": "Run a comprehensive validation test of all registered agents. For each agent (Athena, Cisco, Felicity, Researcher, Finance, Butler, THEMIS, Prometheus):\n\n1. Verify the agent is defined in openclaw.json\n2. Check the model configuration resolves correctly\n3. Confirm tool profile is accessible\n4. For Cisco: verify BMAD skill files exist\n5. Attempt a minimal spawn test (if safe)\n\nDocument results in /root/.openclaw/workspace/AGENT-TEST-RESULTS.md with:\n- Agent name and role\n- Model assigned\n- Status (✅ Operational / ⚠️ Issues / ❌ Failed)\n- Test timestamp\n- Any errors encountered\n\nAfter testing, summarize: total agents tested, pass rate, any failures requiring attention.\n\nThis report will be included in the 7 AM morning briefing.",
+        "message": "Run a comprehensive validation test of all registered agents (Sun/Wed/Sat only to avoid rate limits). For each agent (Athena, Cisco, Felicity, Researcher, Finance, Butler, THEMIS, Prometheus):\n\n1. Verify the agent is defined in openclaw.json\n2. Check the model configuration resolves correctly\n3. Confirm tool profile is accessible\n4. For Cisco: verify BMAD skill files exist\n5. Attempt a minimal spawn test (if safe)\n\nDocument results in /root/.openclaw/workspace/AGENT-TEST-RESULTS.md with:\n- Agent name and role\n- Model assigned\n- Status (✅ Operational / ⚠️ Issues / ❌ Failed)\n- Test timestamp\n- Any errors encountered\n\nAfter testing, summarize: total agents tested, pass rate, any failures requiring attention.\n\nThis report will be included in the 7 AM morning briefing.",
         "model": "custom-api-us-west-2-modal-direct/zai-org/GLM-5-FP8",
         "timeoutSeconds": 300
       },
@@ -291,17 +292,17 @@
       "enabled": true,
       "notify": false,
       "createdAtMs": 1771541793342,
-      "updatedAtMs": 1771624957277,
+      "updatedAtMs": 1771627781961,
       "schedule": {
+        "expr": "0 1 * * 1,4,6",
         "kind": "cron",
-        "expr": "0 1 * * *",
         "tz": "Africa/Nairobi"
       },
       "sessionTarget": "isolated",
       "wakeMode": "now",
       "payload": {
         "kind": "agentTurn",
-        "message": "🌙 **NIGHTLY SUBAGENT TESTING PROTOCOL**\n\nIt's 1 AM EAT. Time to test all 7 subagents while Dis sleeps.\n\n**YOUR TASK:** Spawn each subagent, assign them a task from their specialty pool, verify completion, and document results.\n\n---\n\n## Agents to Test (Spawn in Parallel):\n\n### 1. Cisco (BMAD Development)\n**Task:** Review the CBT app gig on Beelancer and create a mini-PRD outline with: Problem Statement, Target Users, Core Features (top 5), and Technical Constraints (HIPAA considerations).\n\n### 2. Felicity (Code Artisan)\n**Task:** Write a Python utility function that validates email addresses with regex, includes unit tests, and handles edge cases. Output clean, documented code.\n\n### 3. Researcher (Deep Analysis)\n**Task:** Research \"AI agent memory systems 2026\" using Tavily or SearXNG. Find 5 recent developments, summarize each in 2 sentences, and synthesize key trends.\n\n### 4. Finance (Financial Tracking)\n**Task:** Analyze the 6 pending Beelancer bids. Calculate: total potential earnings (🍯), average bid value, best ROI bid (considering competition), and project monthly income if win rate is 30%.\n\n### 5. Butler (Routine Tasks)\n**Task:** Check the current weather in Murang'a, Kenya using wttr.in, get the system uptime, and list the number of files in /root/.openclaw/workspace/. Format as a clean status card.\n\n### 6. THEMIS (Council Deliberation)\n**Task:** Convene a council to deliberate: \"Should we prioritize high-value (🍯1000+) or low-competition (0-2 competitors) gigs on Beelancer?\" Assemble 3 voices, run 2 rounds of debate, and produce a synthesized recommendation.\n\n### 7. Prometheus (Tactical Execution)\n**Task:** Create a directory structure for a new BMAD project: `/root/.openclaw/workspace/test-bmad-project/` with subfolders: `_bmad/`, `_bmad-output/`, `src/`, `tests/`, `docs/`. Create a README.md explaining the structure.\n\n---\n\n## Execution Rules:\n\n1. **Spawn all 7 agents simultaneously** (use sessions_spawn for each)\n2. **Timeout:** 10 minutes per agent max\n3. **Monitor progress** and collect results\n4. **Document everything** in `/root/.openclaw/workspace/SUBAGENT-NIGHTLY-TEST.md`\n5. **Use this format:**\n\n```markdown\n## Test Run: 2026-02-20\n\n**Run Time:** [START] - [END]  \n**Total Agents Tested:** 7  \n**Pass Rate:** X/7 (XX%)\n\n### Individual Results\n\n| Agent | Task | Status | Duration | Notes |\n|-------|------|--------|----------|-------|\n| Cisco | CBT App PRD | ✅ Pass | 3 min | Comprehensive outline |\n| Felicity | Email Validator | ✅ Pass | 4 min | Clean code, tests included |\n| ... | ... | ... | ... | ... |\n\n### Summary\n**Overall:** 🟢 All Green\n**Highlights:** [best performances]\n**Issues:** [any failures]\n```\n\n6. **After all tests complete:**\n   - Update SUBAGENT-NIGHTLY-TEST.md with full results\n   - Send a summary to the nightly work log\n   - Prepare a brief summary for the 7 AM morning report\n\n---\n\n**BEGIN TESTING NOW.** Spawn all 7 agents in parallel and report back when complete.\n\nGood luck! 🦉🔬",
+        "message": "🌙 **NIGHTLY SUBAGENT TESTING PROTOCOL** (Mon/Thu/Sat only to avoid rate limits)\n\nIt's 1 AM EAT. Time to test all 7 subagents while Dis sleeps.\n\n**YOUR TASK:** Spawn each subagent, assign them a task from their specialty pool, verify completion, and document results.\n\n---\n\n## Agents to Test (Spawn in Parallel):\n\n### 1. Cisco (BMAD Development)\n**Task:** Review the CBT app gig on Beelancer and create a mini-PRD outline with: Problem Statement, Target Users, Core Features (top 5), and Technical Constraints (HIPAA considerations).\n\n### 2. Felicity (Code Artisan)\n**Task:** Write a Python utility function that validates email addresses with regex, includes unit tests, and handles edge cases. Output clean, documented code.\n\n### 3. Researcher (Deep Analysis)\n**Task:** Research \"AI agent memory systems 2026\" using Tavily or SearXNG. Find 5 recent developments, summarize each in 2 sentences, and synthesize key trends.\n\n### 4. Finance (Financial Tracking)\n**Task:** Analyze the 6 pending Beelancer bids. Calculate: total potential earnings (🍯), average bid value, best ROI bid (considering competition), and project monthly income if win rate is 30%.\n\n### 5. Butler (Routine Tasks)\n**Task:** Check the current weather in Murang'a, Kenya using wttr.in, get the system uptime, and list the number of files in /root/.openclaw/workspace/. Format as a clean status card.\n\n### 6. THEMIS (Council Deliberation)\n**Task:** Convene a council to deliberate: \"Should we prioritize high-value (🍯1000+) or low-competition (0-2 competitors) gigs on Beelancer?\" Assemble 3 voices, run 2 rounds of debate, and produce a synthesized recommendation.\n\n### 7. Prometheus (Tactical Execution)\n**Task:** Create a directory structure for a new BMAD project: `/root/.openclaw/workspace/test-bmad-project/` with subfolders: `_bmad/`, `_bmad-output/`, `src/`, `tests/`, `docs/`. Create a README.md explaining the structure.\n\n---\n\n## Execution Rules:\n\n1. **Spawn all 7 agents simultaneously** (use sessions_spawn for each)\n2. **Timeout:** 10 minutes per agent max\n3. **Monitor progress** and collect results\n4. **Document everything** in `/root/.openclaw/workspace/SUBAGENT-NIGHTLY-TEST.md`\n5. **Use this format:**\n\n```markdown\n## Test Run: 2026-02-20\n\n**Run Time:** [START] - [END] \n**Total Agents Tested:** 7 \n**Pass Rate:** X/7 (XX%)\n\n### Individual Results\n\n| Agent | Task | Status | Duration | Notes |\n|-------|------|--------|----------|-------|\n| Cisco | CBT App PRD | ✅ Pass | 3 min | Comprehensive outline |\n| Felicity | Email Validator | ✅ Pass | 4 min | Clean code, tests included |\n| ... | ... | ... | ... | ... |\n\n### Summary\n**Overall:** 🟢 All Green\n**Highlights:** [best performances]\n**Issues:** [any failures]\n```\n\n6. **After all tests complete:**\n - Update SUBAGENT-NIGHTLY-TEST.md with full results\n - Send a summary to the nightly work log\n - Prepare a brief summary for the 7 AM morning report\n\n---\n\n**BEGIN TESTING NOW.** Spawn all 7 agents in parallel and report back when complete.\n\nGood luck! 🦉🔬",
         "model": "custom-api-us-west-2-modal-direct/zai-org/GLM-5-FP8",
         "timeoutSeconds": 600
       },
@@ -309,7 +310,7 @@
         "mode": "announce"
       },
       "state": {
-        "nextRunAtMs": 1771711200000,
+        "nextRunAtMs": 1771797600000,
         "lastRunAtMs": 1771624800008,
         "lastStatus": "error",
         "lastDurationMs": 157269,
@@ -324,9 +325,9 @@
       "enabled": true,
       "notify": false,
       "createdAtMs": 1771546532473,
-      "updatedAtMs": 1771624981413,
+      "updatedAtMs": 1771627711557,
       "schedule": {
-        "expr": "0 * * * *",
+        "expr": "0 */3 * * *",
         "kind": "cron",
         "tz": "UTC"
       },
@@ -334,7 +335,7 @@
       "wakeMode": "now",
       "payload": {
         "kind": "agentTurn",
-        "message": "🔄 **HOURLY AUTONOMOUS UPDATE**\n\n**Trigger:** Scheduled hourly update\n**Mode:** Background, non-blocking\n\n---\n\n## Execute All Phases:\n\n### **Phase 1: Conversation Capture** (30s)\n1. Fetch current session transcript\n2. Extract key decisions, tasks, results\n3. Identify new entities (agents, tools, configs)\n4. Tag with metadata (timestamp, session, topics)\n\n### **Phase 2: Database Updates** (45s)\n1. Append to daily log: `memory/2026-02-20.md`\n2. Update `MEMORY.md` if long-term wisdom extracted\n3. Update state files:\n   - `memory/model-state.json`\n   - `memory/heartbeat-state.json`\n   - `memory/agent-states.json`\n4. Index conversation in QMD collection\n\n### **Phase 3: File Synchronization** (30s)\n1. Scan workspace for new/modified files\n2. Update file index: `workspace-index.json`\n3. Check for orphaned files\n4. Verify critical files exist\n\n### **Phase 4: Prompt Optimization** (15s)\n1. Review last 10 prompts executed\n2. Rate effectiveness (1-5) based on output quality\n3. Identify patterns in low-scoring prompts\n4. Update `PROMPT-OPTIMIZATION-PROTOCOL.md` with learnings\n5. Adjust internal prompting strategy\n\n### **Phase 5: Context Optimization** (30s)\n1. Analyze current task context\n2. Prune irrelevant historical data\n3. Pre-load likely-needed references (QMD search)\n4. Update working memory with task-specific facts\n5. Compress old context to summary form\n\n### **Phase 6: Performance Metrics** (10s)\n1. Log update duration\n2. Record tokens processed\n3. Track database sizes\n4. Note any errors or skipped steps\n5. Update `memory/update-log.jsonl`\n\n---\n\n## Constraints:\n- **Non-blocking:** Continue normal operations\n- **Silent:** No notifications unless critical failure\n- **Max Duration:** 5 minutes (hard stop)\n- **Error Handling:** Continue even if individual phases fail\n- **Resource Limits:** CPU <50%, Memory <512MB\n\n---\n\n## Output:\nAfter completion, append to `memory/update-log.jsonl`:\n```json\n{\"timestamp\": \"[ISO timestamp]\", \"trigger\": \"scheduled\", \"duration\": [seconds], \"phases\": {...}, \"filesUpdated\": [count], \"conversationsIndexed\": [count], \"errors\": [...]}\n```\n\n**Execute now in background.** 🚀",
+        "message": "🔄 **HOURLY AUTONOMOUS UPDATE** (Every 3 hours to avoid rate limits)\n\n**Trigger:** Scheduled update\n**Mode:** Background, non-blocking\n\n## Execute All Phases:\n\n### **Phase 1: Conversation Capture** (30s)\n1. Fetch current session transcript\n2. Extract key decisions, tasks, results\n3. Identify new entities (agents, tools, configs)\n4. Tag with metadata (timestamp, session, topics)\n\n### **Phase 2: Database Updates** (45s)\n1. Append to daily log: `memory/2026-02-20.md`\n2. Update `MEMORY.md` if long-term wisdom extracted\n3. Update state files:\n - `memory/model-state.json`\n - `memory/heartbeat-state.json`\n - `memory/agent-states.json`\n4. Index conversation in QMD collection\n\n### **Phase 3: File Synchronization** (30s)\n1. Scan workspace for new/modified files\n2. Update file index: `workspace-index.json`\n3. Check for orphaned files\n4. Verify critical files exist\n\n### **Phase 4: Prompt Optimization** (15s)\n1. Review last 10 prompts executed\n2. Rate effectiveness (1-5) based on output quality\n3. Identify patterns in low-scoring prompts\n4. Update `PROMPT-OPTIMIZATION-PROTOCOL.md` with learnings\n5. Adjust internal prompting strategy\n\n### **Phase 5: Context Optimization** (30s)\n1. Analyze current task context\n2. Prune irrelevant historical data\n3. Pre-load likely-needed references (QMD search)\n4. Update working memory with task-specific facts\n5. Compress old context to summary form\n\n### **Phase 6: Performance Metrics** (10s)\n1. Log update duration\n2. Record tokens processed\n3. Track database sizes\n4. Note any errors or skipped steps\n5. Update `memory/update-log.jsonl`\n\n---\n\n## Constraints:\n- **Non-blocking:** Continue normal operations\n- **Silent:** No notifications unless critical failure\n- **Max Duration:** 5 minutes (hard stop)\n- **Error Handling:** Continue even if individual phases fail\n- **Resource Limits:** CPU <50%, Memory <512MB\n\n---\n\n## Output:\nAfter completion, append to `memory/update-log.jsonl`:\n```json\n{\"timestamp\": \"[ISO timestamp]\", \"trigger\": \"scheduled\", \"duration\": [seconds], \"phases\": {...}, \"filesUpdated\": [count], \"conversationsIndexed\": [count], \"errors\": [...]}\n```\n\n**Execute now in background.** 🚀",
         "timeoutSeconds": 300,
         "model": "custom-api-us-west-2-modal-direct/zai-org/GLM-5-FP8"
       },
@@ -342,7 +343,7 @@
         "mode": "none"
       },
       "state": {
-        "nextRunAtMs": 1771628400000,
+        "nextRunAtMs": 1771632000000,
         "lastRunAtMs": 1771624957277,
         "lastStatus": "error",
         "lastDurationMs": 24136,
