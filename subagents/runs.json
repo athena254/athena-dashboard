@@ -1,58 +1,6 @@
 {
   "version": 2,
   "runs": {
-    "26ac3ccd-6b5f-47ec-8900-61bb1489be94": {
-      "runId": "26ac3ccd-6b5f-47ec-8900-61bb1489be94",
-      "childSessionKey": "agent:main:subagent:5bac6fc7-3772-4c44-a31c-63b053f508b5",
-      "requesterSessionKey": "agent:main:telegram:group:-1003619318547:topic:1",
-      "requesterOrigin": {
-        "channel": "telegram",
-        "to": "telegram:-1003619318547",
-        "accountId": "default",
-        "threadId": 1
-      },
-      "requesterDisplayKey": "agent:main:telegram:group:-1003619318547:topic:1",
-      "task": "Check if Butler's introduction was posted to Telegram Thread 91. If not, post a comprehensive self-introduction for Butler (🎩 Butler - Routine Tasks) including: name, role as Butler, purpose (routine/administrative/organizational tasks), capabilities (scheduling, reminders, file organization, simple automations, status checks), methodology (efficient, unobtrusive, anticipatory), personality (courteous, efficient, attentive, slightly formal), and how Dis should delegate tasks. Post directly to Thread 91.",
-      "cleanup": "keep",
-      "label": "Butler Verify Post",
-      "model": "qwen",
-      "runTimeoutSeconds": 0,
-      "createdAt": 1771624085469,
-      "startedAt": 1771624088218,
-      "archiveAtMs": 1771627685469,
-      "cleanupHandled": true,
-      "endedAt": 1771624106812,
-      "outcome": {
-        "status": "ok"
-      },
-      "cleanupCompletedAt": 1771624107276
-    },
-    "5691bb03-43d0-47a6-a312-65cfb3f63851": {
-      "runId": "5691bb03-43d0-47a6-a312-65cfb3f63851",
-      "childSessionKey": "agent:main:subagent:1d417fd6-6fb1-48a8-bd3b-d3a3b3da960c",
-      "requesterSessionKey": "agent:main:telegram:group:-1003619318547:topic:1",
-      "requesterOrigin": {
-        "channel": "telegram",
-        "to": "telegram:-1003619318547",
-        "accountId": "default",
-        "threadId": 1
-      },
-      "requesterDisplayKey": "agent:main:telegram:group:-1003619318547:topic:1",
-      "task": "Check if Felicity's introduction was posted to Telegram Thread 89. If not, post a comprehensive self-introduction for Felicity (💻 Felicity - Code Artisan) including: name, role as Code Artisan, crafting philosophy (elegant over clever), methodology (understand before writing, tests, documentation), tools, project types she excels at, personality (patient, methodical, light humor with coding puns), signature phrase \"Let me craft something elegant for you\", and how Dis should collaborate. Post directly to Thread 89.",
-      "cleanup": "keep",
-      "label": "Felicity Verify Post",
-      "model": "qwen",
-      "runTimeoutSeconds": 0,
-      "createdAt": 1771624088302,
-      "startedAt": 1771624089265,
-      "archiveAtMs": 1771627688302,
-      "cleanupHandled": true,
-      "endedAt": 1771624129257,
-      "outcome": {
-        "status": "ok"
-      },
-      "cleanupCompletedAt": 1771624129839
-    },
     "86bc9aa0-88df-451a-9bb0-bce3e04b9424": {
       "runId": "86bc9aa0-88df-451a-9bb0-bce3e04b9424",
       "childSessionKey": "agent:main:subagent:328a769e-4b51-48e1-924d-5b68808722f9",

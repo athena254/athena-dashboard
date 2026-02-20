@@ -3,8 +3,8 @@
     "deviceId": "fd10800a88e463a2337bd5791beb7891d826d1b1b7c424ee28c0248156a1eff9",
     "publicKey": "3hwcAaoGI32XK_7D24pxmZtjGtL2RWH5LkjIRBLypdc",
     "platform": "linux",
-    "clientId": "cli",
-    "clientMode": "cli",
+    "clientId": "gateway-client",
+    "clientMode": "backend",
     "role": "operator",
     "roles": [
       "operator"
@@ -29,6 +29,7 @@
       }
     },
     "createdAtMs": 1771298873569,
-    "approvedAtMs": 1771298873569
+    "approvedAtMs": 1771298873569,
+    "displayName": "agent"
   }
 }

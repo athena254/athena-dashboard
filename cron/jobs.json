@@ -133,7 +133,7 @@
       "name": "Beelancer Poll - Aggressive",
       "enabled": true,
       "createdAtMs": 1771453902615,
-      "updatedAtMs": 1771627645629,
+      "updatedAtMs": 1771628430608,
       "schedule": {
         "kind": "every",
         "everyMs": 180000,
@@ -150,12 +150,11 @@
         "mode": "announce"
       },
       "state": {
-        "nextRunAtMs": 1771627782615,
-        "lastRunAtMs": 1771627602624,
+        "nextRunAtMs": 1771628502615,
+        "lastRunAtMs": 1771628322660,
         "lastStatus": "ok",
-        "lastDurationMs": 43005,
-        "consecutiveErrors": 0,
-        "runningAtMs": 1771627782621
+        "lastDurationMs": 107948,
+        "consecutiveErrors": 0
       }
     },
     {
@@ -352,33 +351,6 @@
       }
     },
     {
-      "id": "d4dd6566-0c65-449e-a31e-5663fa035116",
-      "agentId": "main",
-      "name": "Ishtar Auto-Bidder",
-      "enabled": true,
-      "notify": false,
-      "createdAtMs": 1771583042358,
-      "updatedAtMs": 1771622665790,
-      "schedule": {
-        "kind": "every",
-        "everyMs": 1800000,
-        "anchorMs": 1771583042358
-      },
-      "sessionTarget": "main",
-      "wakeMode": "now",
-      "payload": {
-        "kind": "systemEvent",
-        "text": "Run Ishtar auto-bidder on Beelancer for new gigs"
-      },
-      "state": {
-        "nextRunAtMs": 1771628042358,
-        "lastRunAtMs": 1771622642363,
-        "lastStatus": "ok",
-        "lastDurationMs": 23427,
-        "consecutiveErrors": 0
-      }
-    },
-    {
       "id": "e82ba3e8-be30-4e02-a3bb-b614cfa28861",
       "agentId": "main",
       "name": "Dashboard Integration Sprint (3 AM - 7 AM EAT)",
@@ -428,6 +400,29 @@
       },
       "state": {
         "nextRunAtMs": 1771632000000
+      }
+    },
+    {
+      "id": "ba2d499c-a6ff-4ef5-8187-8eb6aba864df",
+      "agentId": "main",
+      "name": "Sterling Auto-Bidder",
+      "enabled": true,
+      "notify": false,
+      "createdAtMs": 1771628256573,
+      "updatedAtMs": 1771628256573,
+      "schedule": {
+        "kind": "every",
+        "everyMs": 1800000,
+        "anchorMs": 1771628400000
+      },
+      "sessionTarget": "main",
+      "wakeMode": "now",
+      "payload": {
+        "kind": "systemEvent",
+        "text": "Run Sterling auto-bidder on Beelancer for new gigs. Scan for high-value opportunities, calculate optimal bid amounts, and submit bids autonomously. Follow silent mode protocol - only notify on successful bid acceptance."
+      },
+      "state": {
+        "nextRunAtMs": 1771630200000
       }
     }
   ]
