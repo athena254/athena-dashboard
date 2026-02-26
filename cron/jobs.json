@@ -2,45 +2,13 @@
   "version": 1,
   "jobs": [
     {
-      "id": "b588fe21-4455-4618-ba3b-70b2734089ea",
-      "agentId": "main",
-      "name": "Morning Report - 7 AM EAT",
-      "enabled": true,
-      "notify": true,
-      "createdAtMs": 1771307490324,
-      "updatedAtMs": 1771627633838,
-      "schedule": {
-        "kind": "cron",
-        "expr": "0 4 * * *",
-        "tz": "UTC"
-      },
-      "sessionTarget": "isolated",
-      "wakeMode": "now",
-      "payload": {
-        "kind": "agentTurn",
-        "message": "Generate morning report for Dis. Include:\n1. NEWS BRIEF: Use SearXNG (http://127.0.0.1:8888) to fetch top 5 world/tech news headlines. Summarize each in 1-2 sentences.\n2. OVERNIGHT ACCOMPLISHMENTS: Read /root/.openclaw/workspace/memory/2026-02-20.md and list what was completed overnight.\n3. TODO FOR TODAY: Read /root/.openclaw/workspace/memory/daily-tracker.json and present:\n - What Dis needs to do (user_tasks)\n - What Athena needs to help with (athena_tasks)\n - Any constraints to be aware of\n\nFormat as a clean morning briefing. Send to main chat.",
-        "model": "custom-api-us-west-2-modal-direct/zai-org/GLM-5-FP8"
-      },
-      "delivery": {
-        "mode": "announce"
-      },
-      "state": {
-        "nextRunAtMs": 1771646400000,
-        "lastRunAtMs": 1771560000007,
-        "lastStatus": "error",
-        "lastDurationMs": 341,
-        "consecutiveErrors": 3,
-        "lastError": "Error: Unknown model: anthropic/GLM5"
-      }
-    },
-    {
       "id": "7e65f36f-a6b3-4e62-bae3-f3eeb2f10067",
       "agentId": "main",
       "name": "Evening Report - 8 PM EAT",
       "enabled": true,
       "notify": true,
       "createdAtMs": 1771307490352,
-      "updatedAtMs": 1771606879555,
+      "updatedAtMs": 1772038888952,
       "schedule": {
         "kind": "cron",
         "expr": "0 17 * * *",
@@ -57,74 +25,14 @@
         "mode": "announce"
       },
       "state": {
-        "nextRunAtMs": 1771693200000,
-        "lastRunAtMs": 1771606800017,
+        "nextRunAtMs": 1772125200000,
+        "lastRunAtMs": 1772038800014,
         "lastStatus": "ok",
-        "lastDurationMs": 79538,
-        "consecutiveErrors": 0
-      }
-    },
-    {
-      "id": "abbecf8f-2b08-4edc-a600-72bd5089a5eb",
-      "agentId": "main",
-      "name": "Ishtar Day Cycle Start",
-      "enabled": true,
-      "notify": true,
-      "createdAtMs": 1771315095108,
-      "updatedAtMs": 1771627646271,
-      "schedule": {
-        "kind": "cron",
-        "expr": "0 4 * * *",
-        "tz": "UTC"
-      },
-      "sessionTarget": "isolated",
-      "wakeMode": "now",
-      "payload": {
-        "kind": "agentTurn",
-        "message": "ISHTAR_CYCLE_START: Day cycle beginning. Check memory/ishtar-state.json for current topic. If no topic set, alert Athena to provide one. Begin council discovery and research orchestration.",
-        "model": "custom-api-us-west-2-modal-direct/zai-org/GLM-5-FP8"
-      },
-      "delivery": {
-        "mode": "announce"
-      },
-      "state": {
-        "nextRunAtMs": 1771646400000,
-        "lastRunAtMs": 1771560000348,
-        "lastStatus": "error",
-        "lastDurationMs": 463,
-        "consecutiveErrors": 3,
-        "lastError": "Error: Unknown model: anthropic/GLM5"
-      }
-    },
-    {
-      "id": "70f136fc-8747-432b-80ba-8e996e2106ac",
-      "agentId": "main",
-      "name": "Ishtar Night Cycle Start",
-      "enabled": true,
-      "notify": true,
-      "createdAtMs": 1771315095127,
-      "updatedAtMs": 1771614102873,
-      "schedule": {
-        "kind": "cron",
-        "expr": "0 19 * * *",
-        "tz": "UTC"
-      },
-      "sessionTarget": "isolated",
-      "wakeMode": "now",
-      "payload": {
-        "kind": "agentTurn",
-        "message": "ISHTAR_CYCLE_START: Night cycle beginning. Check memory/ishtar-state.json for current topic. If no topic set, alert Athena to provide one. Begin council discovery and research orchestration.",
-        "model": "custom-api-us-west-2-modal-direct/zai-org/GLM-5-FP8"
-      },
-      "delivery": {
-        "mode": "announce"
-      },
-      "state": {
-        "nextRunAtMs": 1771700400000,
-        "lastRunAtMs": 1771614000011,
-        "lastStatus": "ok",
-        "lastDurationMs": 102862,
-        "consecutiveErrors": 0
+        "lastDurationMs": 88938,
+        "consecutiveErrors": 0,
+        "lastRunStatus": "ok",
+        "lastDelivered": true,
+        "lastDeliveryStatus": "delivered"
       }
     },
     {
@@ -133,7 +41,7 @@
       "name": "Beelancer Poll - Aggressive",
       "enabled": true,
       "createdAtMs": 1771453902615,
-      "updatedAtMs": 1771628430608,
+      "updatedAtMs": 1772065202733,
       "schedule": {
         "kind": "every",
         "everyMs": 180000,
@@ -143,18 +51,21 @@
       "wakeMode": "now",
       "payload": {
         "kind": "agentTurn",
-        "message": "Poll Beelancer for assignment acceptances. Run: curl -s https://beelancer.ai/api/bees/assignments -H \"Authorization: Bearer bee_d3c2df823d4a4d0f9785a255efb08cce\". If active_assignments has any items, immediately notify Dis via message with gig details and begin work.",
+        "message": "Poll Beelancer for assignment acceptances. Run: curl -s https://beelancer.ai/api/bees/assignments -H \"Authorization: Bearer bee_d3c2df823d4a4d0f9785a255efb08cce\". **ONLY** if active_assignments has ANY items (meaning a gig was accepted), immediately notify Dis via message tool with gig details. If no acceptances, do NOT send any message. Stay completely silent.",
         "model": "custom-api-us-west-2-modal-direct/zai-org/GLM-5-FP8"
       },
       "delivery": {
-        "mode": "announce"
+        "mode": "none"
       },
       "state": {
-        "nextRunAtMs": 1771628502615,
-        "lastRunAtMs": 1771628322660,
+        "nextRunAtMs": 1772065362644,
+        "lastRunAtMs": 1772065182644,
         "lastStatus": "ok",
-        "lastDurationMs": 107948,
-        "consecutiveErrors": 0
+        "lastDurationMs": 20089,
+        "consecutiveErrors": 0,
+        "lastRunStatus": "ok",
+        "lastDeliveryStatus": "not-delivered",
+        "lastDelivered": false
       }
     },
     {
@@ -164,7 +75,7 @@
       "enabled": true,
       "notify": false,
       "createdAtMs": 1771491438766,
-      "updatedAtMs": 1771627660400,
+      "updatedAtMs": 1772006984398,
       "schedule": {
         "kind": "cron",
         "expr": "0 6 * * *",
@@ -180,15 +91,17 @@
         "timeoutSeconds": 180
       },
       "delivery": {
-        "mode": "announce"
+        "mode": "none"
       },
       "state": {
-        "nextRunAtMs": 1771653600000,
-        "lastRunAtMs": 1771567200009,
-        "lastStatus": "error",
-        "lastDurationMs": 301,
-        "lastError": "Error: Unknown model: anthropic/glm",
-        "consecutiveErrors": 1
+        "nextRunAtMs": 1772085600000,
+        "lastRunAtMs": 1772006862419,
+        "lastStatus": "ok",
+        "lastDurationMs": 121979,
+        "consecutiveErrors": 0,
+        "lastRunStatus": "ok",
+        "lastDelivered": false,
+        "lastDeliveryStatus": "not-delivered"
       }
     },
     {
@@ -198,7 +111,7 @@
       "enabled": true,
       "notify": true,
       "createdAtMs": 1771533570318,
-      "updatedAtMs": 1771560001051,
+      "updatedAtMs": 1771992249747,
       "schedule": {
         "kind": "cron",
         "expr": "0 4 * * *",
@@ -211,44 +124,13 @@
         "text": "🌅 **Good Morning Dis!** Here's your weather forecast for Murang'a:\n\nRun: `curl -s \"wttr.in/Murang'a?format=7\"`\n\nHave a great day! 🦉☕"
       },
       "state": {
-        "nextRunAtMs": 1771646400000,
-        "lastRunAtMs": 1771560000811,
+        "nextRunAtMs": 1772078400000,
+        "lastRunAtMs": 1771992000011,
         "lastStatus": "ok",
-        "lastDurationMs": 240,
-        "consecutiveErrors": 0
-      }
-    },
-    {
-      "id": "211c2fd5-8ab8-4f32-bb65-523459872b14",
-      "agentId": "main",
-      "name": "Morning Report - Weather + News + Tasks",
-      "enabled": true,
-      "notify": true,
-      "createdAtMs": 1771533961306,
-      "updatedAtMs": 1771573986672,
-      "schedule": {
-        "expr": "0 4 * * *",
-        "kind": "cron",
-        "tz": "UTC"
-      },
-      "sessionTarget": "isolated",
-      "wakeMode": "now",
-      "payload": {
-        "kind": "agentTurn",
-        "message": "🌅 **GOOD MORNING DIS!** Generate a concise morning briefing:\n\n1. 🌤️ Weather: Run `curl -s \"wttr.in/Murang'a?format=3\"`\n2. 📰 News: Use SearXNG to get 3 top tech headlines\n3. 🐝 Beelancer: Check for bid acceptances\n4. 📋 Tasks: Read memory/daily-tracker.json for today's priorities\n\nKeep it brief. Send to main chat.",
-        "timeoutSeconds": 120,
-        "model": "custom-api-us-west-2-modal-direct/zai-org/GLM-5-FP8"
-      },
-      "delivery": {
-        "mode": "announce"
-      },
-      "state": {
-        "nextRunAtMs": 1771646400000,
-        "lastRunAtMs": 1771560001051,
-        "lastStatus": "error",
-        "lastDurationMs": 225,
-        "lastError": "FailoverError: No API key found for provider \"anthropic\". Auth store: /root/.openclaw/agents/main/agent/auth-profiles.json (agentDir: /root/.openclaw/agents/main/agent). Configure auth for this agent (openclaw agents add <id>) or copy auth-profiles.json from the main agentDir.",
-        "consecutiveErrors": 1
+        "lastDurationMs": 249736,
+        "consecutiveErrors": 0,
+        "lastRunStatus": "ok",
+        "lastDeliveryStatus": "not-requested"
       }
     },
     {
@@ -258,7 +140,7 @@
       "enabled": true,
       "notify": false,
       "createdAtMs": 1771541221398,
-      "updatedAtMs": 1771627734197,
+      "updatedAtMs": 1772049841272,
       "schedule": {
         "expr": "0 23 * * 0,3,6",
         "kind": "cron",
@@ -273,15 +155,17 @@
         "timeoutSeconds": 300
       },
       "delivery": {
-        "mode": "announce"
+        "mode": "none"
       },
       "state": {
-        "nextRunAtMs": 1771704000000,
-        "lastRunAtMs": 1771617600050,
-        "lastStatus": "error",
-        "lastDurationMs": 111156,
-        "lastError": "FailoverError: ⚠️ API rate limit reached. Please try again later.",
-        "consecutiveErrors": 1
+        "nextRunAtMs": 1772308800000,
+        "lastRunAtMs": 1772049664186,
+        "lastStatus": "ok",
+        "lastDurationMs": 177086,
+        "consecutiveErrors": 0,
+        "lastRunStatus": "ok",
+        "lastDelivered": false,
+        "lastDeliveryStatus": "not-delivered"
       }
     },
     {
@@ -291,7 +175,7 @@
       "enabled": true,
       "notify": false,
       "createdAtMs": 1771541793342,
-      "updatedAtMs": 1771627781961,
+      "updatedAtMs": 1771828632492,
       "schedule": {
         "expr": "0 1 * * 1,4,6",
         "kind": "cron",
@@ -306,14 +190,13 @@
         "timeoutSeconds": 600
       },
       "delivery": {
-        "mode": "announce"
+        "mode": "none"
       },
       "state": {
-        "nextRunAtMs": 1771797600000,
+        "nextRunAtMs": 1772229600000,
         "lastRunAtMs": 1771624800008,
         "lastStatus": "error",
         "lastDurationMs": 157269,
-        "lastError": "FailoverError: ⚠️ API rate limit reached. Please try again later.",
         "consecutiveErrors": 1
       }
     },
@@ -324,11 +207,12 @@
       "enabled": true,
       "notify": false,
       "createdAtMs": 1771546532473,
-      "updatedAtMs": 1771627711557,
+      "updatedAtMs": 1772053635710,
       "schedule": {
         "expr": "0 */3 * * *",
         "kind": "cron",
-        "tz": "UTC"
+        "tz": "UTC",
+        "staggerMs": 300000
       },
       "sessionTarget": "isolated",
       "wakeMode": "now",
@@ -342,41 +226,14 @@
         "mode": "none"
       },
       "state": {
-        "nextRunAtMs": 1771632000000,
-        "lastRunAtMs": 1771624957277,
-        "lastStatus": "error",
-        "lastDurationMs": 24136,
-        "consecutiveErrors": 2,
-        "lastError": "FailoverError: ⚠️ API rate limit reached. Please try again later."
-      }
-    },
-    {
-      "id": "e82ba3e8-be30-4e02-a3bb-b614cfa28861",
-      "agentId": "main",
-      "name": "Dashboard Integration Sprint (3 AM - 7 AM EAT)",
-      "enabled": true,
-      "notify": true,
-      "deleteAfterRun": true,
-      "createdAtMs": 1771623311371,
-      "updatedAtMs": 1771623311371,
-      "schedule": {
-        "kind": "at",
-        "at": "2026-02-21T00:00:00.000Z"
-      },
-      "sessionTarget": "isolated",
-      "wakeMode": "now",
-      "payload": {
-        "kind": "agentTurn",
-        "message": "**MISSION: Full Dashboard Integration & Deployment**\n\n**Timeline:** 3:00 AM EAT (00:00 UTC) to 7:00 AM EAT (04:00 UTC)\n**Goal:** Dis wakes up to a fully functional, locally running dashboard deployed to Vercel.\n\n**Context:**\n- Dashboard codebase: `/root/.openclaw/workspace/dashboard-athena/` (React 19, Vite 7, Tailwind, shadcn/ui)\n- Current Status: `npm install` complete. Dev server not yet started. Vercel/GitHub auth pending.\n- OpenClaw API: Need to build adapter layer to fetch real-time data (agents, tasks, system stats).\n\n**Execution Plan:**\n\n**Phase 1: Deep Dive & Comprehension (3:00 - 3:45 AM EAT)**\n1. Read all docs in `dashboard-athena/` (README, INTEGRATION-PLAN.md, etc.).\n2. Analyze `src/App.tsx`, `src/main.tsx`, and component structure.\n3. Identify all mock data sources and plan replacement with OpenClaw API calls.\n4. Spawn **Felicity** (Code Artisan) to assist with code analysis.\n\n**Phase 2: OpenClaw API Adapter (3:45 - 4:30 AM EAT)**\n1. Create `src/lib/openclaw-api.ts` adapter.\n2. Implement endpoints:\n   - `GET /api/agents` → List active subagents (Athena, Sterling, THEMIS, etc.)\n   - `GET /api/tasks` → Fetch pending/completed tasks (Beelancer bids, etc.)\n   - `GET /api/system` → CPU/Memory/Disk stats (from dashboard-simple or direct exec)\n   - `GET /api/logs` → Recent session logs\n3. Replace mock data in components with real API calls.\n4. Spawn **Felicity** to write adapter + refactor components.\n\n**Phase 3: Local Testing & Polish (4:30 - 5:30 AM EAT)**\n1. Start Vite dev server on port 8080 (or 5173 if 8080 taken).\n2. Verify all components render with real data.\n3. Fix any UI bugs, styling issues, or data mismatches.\n4. Ensure auto-refresh (30s) is working.\n5. Test TTS voice notes integration (if dashboard has audio features).\n\n**Phase 4: GitHub & Vercel Deployment (5:30 - 6:30 AM EAT)**\n*Prerequisite:* Dis will provide GitHub Personal Access Token and Vercel Token before 3 AM.\n1. Initialize Git repo in `dashboard-athena/` (if not already).\n2. Create `.github` repo (or use existing) and push code.\n3. Link to Vercel project.\n4. Deploy to production (`vercel --prod`).\n5. Verify live URL is accessible and functional.\n\n**Phase 5: Final Verification & Handoff (6:30 - 7:00 AM EAT)**\n1. Confirm local server is running (`python3 server.py` or `npm run preview`).\n2. Confirm Vercel deployment is live.\n3. Send Dis a summary message at 7:00 AM EAT with:\n   - Local URL (e.g., `http://localhost:8080`)\n   - Vercel URL (e.g., `https://dashboard-athena.vercel.app`)\n   - List of features working\n   - Any known issues or future enhancements\n\n**Subagents to Spawn:**\n- **Felicity** (Code Artisan): Primary developer for adapter + refactoring.\n- **Prometheus** (Tactical Executor): Handle deployment commands, git ops, vercel CLI.\n- **Delver** (Researcher): If documentation is unclear, research best practices for Vite + shadcn/ui + OpenClaw API integration.\n\n**Constraints:**\n- **Security:** Do not expose tokens in logs or chat. Use environment variables.\n- **Silent Mode:** Do not notify Dis unless a critical blocker occurs (e.g., auth failure, deployment error).\n- **Fallback:** If Vercel deployment fails, ensure local server is rock-solid and document the error for morning review.\n\n**Success Criteria:**\n- ✅ Dashboard runs locally without errors.\n- ✅ Real-time data from OpenClaw is displayed (agents, tasks, stats).\n- ✅ Vercel deployment is live and accessible.\n- ✅ Dis receives a concise handoff message at 7:00 AM EAT.\n\n**Begin execution at 00:00 UTC (3:00 AM EAT).**",
-        "model": "custom-api-us-west-2-modal-direct/zai-org/GLM-5-FP8",
-        "timeoutSeconds": 14400
-      },
-      "delivery": {
-        "mode": "announce",
-        "bestEffort": true
-      },
-      "state": {
-        "nextRunAtMs": 1771632000000
+        "nextRunAtMs": 1772074937751,
+        "lastRunAtMs": 1772053455128,
+        "lastStatus": "ok",
+        "lastDurationMs": 180582,
+        "consecutiveErrors": 0,
+        "lastRunStatus": "ok",
+        "lastDeliveryStatus": "not-delivered",
+        "lastDelivered": false
       }
     },
     {
@@ -386,7 +243,7 @@
       "enabled": true,
       "notify": true,
       "createdAtMs": 1771627026417,
-      "updatedAtMs": 1771627095201,
+      "updatedAtMs": 1772064445673,
       "schedule": {
         "kind": "cron",
         "expr": "0 0 * * *",
@@ -399,7 +256,13 @@
         "text": "🦉 Daily Backup — Running automated backup script now. Will commit and push all changes to github.com:athena254/Athena-backup. Standby for results."
       },
       "state": {
-        "nextRunAtMs": 1771632000000
+        "nextRunAtMs": 1772150400000,
+        "lastRunAtMs": 1772064325469,
+        "lastStatus": "ok",
+        "lastDurationMs": 120204,
+        "consecutiveErrors": 0,
+        "lastRunStatus": "ok",
+        "lastDeliveryStatus": "not-requested"
       }
     },
     {
@@ -409,7 +272,7 @@
       "enabled": true,
       "notify": false,
       "createdAtMs": 1771628256573,
-      "updatedAtMs": 1771628256573,
+      "updatedAtMs": 1772064565786,
       "schedule": {
         "kind": "every",
         "everyMs": 1800000,
@@ -422,7 +285,336 @@
         "text": "Run Sterling auto-bidder on Beelancer for new gigs. Scan for high-value opportunities, calculate optimal bid amounts, and submit bids autonomously. Follow silent mode protocol - only notify on successful bid acceptance."
       },
       "state": {
-        "nextRunAtMs": 1771630200000
+        "nextRunAtMs": 1772066245673,
+        "lastRunAtMs": 1772064445673,
+        "lastStatus": "ok",
+        "lastDurationMs": 120113,
+        "consecutiveErrors": 0,
+        "lastRunStatus": "ok",
+        "lastDeliveryStatus": "not-requested"
+      }
+    },
+    {
+      "id": "77eb51c2-4f45-42e1-859c-f2f975ec69f3",
+      "agentId": "main",
+      "name": "Athena Live Data Refresh",
+      "enabled": true,
+      "createdAtMs": 1771680730910,
+      "updatedAtMs": 1772065171769,
+      "schedule": {
+        "kind": "every",
+        "everyMs": 300000,
+        "anchorMs": 1771680730910
+      },
+      "sessionTarget": "main",
+      "wakeMode": "now",
+      "payload": {
+        "kind": "systemEvent",
+        "text": "Run: cd /root/.openclaw/workspace/athena-live/api && node refresh-data.mjs"
+      },
+      "state": {
+        "nextRunAtMs": 1772065351673,
+        "lastRunAtMs": 1772065051673,
+        "lastStatus": "ok",
+        "lastDurationMs": 120096,
+        "consecutiveErrors": 0,
+        "lastRunStatus": "ok",
+        "lastDeliveryStatus": "not-requested"
+      }
+    },
+    {
+      "id": "ae6c6b26-0c62-4149-92d2-bb389f32b806",
+      "agentId": "main",
+      "name": "Daily Build Generator",
+      "enabled": true,
+      "notify": false,
+      "createdAtMs": 1771712889031,
+      "updatedAtMs": 1772064686283,
+      "schedule": {
+        "kind": "cron",
+        "expr": "0 0 * * *",
+        "tz": "UTC"
+      },
+      "sessionTarget": "main",
+      "wakeMode": "now",
+      "payload": {
+        "kind": "systemEvent",
+        "text": "Daily Build Generator triggered - check /root/.openclaw/workspace/memory/daily-build-today.md for today's assignment"
+      },
+      "state": {
+        "nextRunAtMs": 1772150400000,
+        "lastRunAtMs": 1772064565786,
+        "lastStatus": "ok",
+        "lastDurationMs": 120497,
+        "consecutiveErrors": 0,
+        "lastRunStatus": "ok",
+        "lastDeliveryStatus": "not-requested"
+      }
+    },
+    {
+      "id": "1681b9dd-8533-4c5e-9fcc-0b57037654ec",
+      "agentId": "main",
+      "sessionKey": "agent:main:main",
+      "name": "Ishtar Day Cycle - Research",
+      "enabled": true,
+      "createdAtMs": 1771828632502,
+      "updatedAtMs": 1772006649768,
+      "schedule": {
+        "expr": "0 4 * * *",
+        "kind": "cron",
+        "tz": "UTC"
+      },
+      "sessionTarget": "isolated",
+      "wakeMode": "now",
+      "payload": {
+        "kind": "agentTurn",
+        "message": "ISHTAR_DAY_CYCLE: Check memory/ishtar-state.json for current research topic. If set, begin deep research using available tools. Log findings to memory/ishtar-research-log.md. Work autonomously for up to 4 hours.",
+        "model": "custom-api-us-west-2-modal-direct/zai-org/GLM-5-FP8",
+        "timeoutSeconds": 14400
+      },
+      "delivery": {
+        "mode": "none"
+      },
+      "state": {
+        "nextRunAtMs": 1772078400000,
+        "lastRunAtMs": 1771992249747,
+        "lastRunStatus": "error",
+        "lastStatus": "error",
+        "lastDurationMs": 14400021,
+        "lastDeliveryStatus": "not-requested",
+        "consecutiveErrors": 1,
+        "lastError": "cron: job execution timed out"
+      }
+    },
+    {
+      "id": "0d68689e-a657-469d-88ae-864be54eaaeb",
+      "agentId": "main",
+      "sessionKey": "agent:main:main",
+      "name": "Ishtar Night Cycle - Research",
+      "enabled": true,
+      "createdAtMs": 1771828632510,
+      "updatedAtMs": 1772047726040,
+      "schedule": {
+        "expr": "0 19 * * *",
+        "kind": "cron",
+        "tz": "UTC"
+      },
+      "sessionTarget": "isolated",
+      "wakeMode": "now",
+      "payload": {
+        "kind": "agentTurn",
+        "message": "ISHTAR_NIGHT_CYCLE: Check memory/ishtar-state.json for current research topic. If set, begin deep research using available tools. Log findings to memory/ishtar-research-log.md. Work autonomously for up to 6 hours.",
+        "model": "custom-api-us-west-2-modal-direct/zai-org/GLM-5-FP8",
+        "timeoutSeconds": 21600
+      },
+      "delivery": {
+        "mode": "none"
+      },
+      "state": {
+        "nextRunAtMs": 1772132400000,
+        "lastRunAtMs": 1772046000007,
+        "lastRunStatus": "ok",
+        "lastStatus": "ok",
+        "lastDurationMs": 1726033,
+        "lastDelivered": false,
+        "lastDeliveryStatus": "not-delivered",
+        "consecutiveErrors": 0
+      }
+    },
+    {
+      "id": "6348f75f-88c8-4857-8ba6-abab5570c1ca",
+      "agentId": "main",
+      "name": "Morning Report - 7 AM EAT",
+      "enabled": true,
+      "createdAtMs": 1771838176268,
+      "updatedAtMs": 1772006841923,
+      "schedule": {
+        "kind": "cron",
+        "expr": "0 4 * * *",
+        "tz": "UTC"
+      },
+      "sessionTarget": "isolated",
+      "wakeMode": "now",
+      "payload": {
+        "kind": "agentTurn",
+        "message": "Generate morning report for Dis. Include:\n1. WEATHER: Run `curl -s \"wttr.in/Murang'a?format=3\"` for current conditions.\n2. NEWS: Use web_fetch tool on https://news.ycombinator.com/ and extract top 3 tech headlines.\n3. OVERNIGHT: Read /root/.openclaw/workspace/memory/2026-02-25.md (first 50 lines) and summarize key accomplishments.\n4. TODAY'S TASKS: Read /root/.openclaw/workspace/memory/daily-tracker.json and present user_tasks.\n5. BEELANCER: Run `curl -s https://beelancer.ai/api/bees/assignments -H \"Authorization: Bearer bee_d3c2df823d4a4d0f9785a255efb08cce\"` and report pending bid count.\nFormat as a concise morning briefing. Send to main chat.",
+        "timeoutSeconds": 300,
+        "model": "custom-api-us-west-2-modal-direct/zai-org/GLM-5-FP8"
+      },
+      "delivery": {
+        "mode": "announce",
+        "channel": "last"
+      },
+      "state": {
+        "nextRunAtMs": 1772078400000,
+        "lastRunAtMs": 1772006649768,
+        "lastRunStatus": "ok",
+        "lastStatus": "ok",
+        "lastDurationMs": 192155,
+        "lastDeliveryStatus": "delivered",
+        "consecutiveErrors": 0,
+        "lastDelivered": true
+      }
+    },
+    {
+      "id": "097c8cd0-49ab-4cf6-8407-17522986b300",
+      "name": "Stable Channel Auto Update",
+      "description": "Daily stable channel auto-update",
+      "enabled": true,
+      "createdAtMs": 1771852997117,
+      "updatedAtMs": 1771943146682,
+      "schedule": {
+        "kind": "cron",
+        "expr": "0 5 * * *",
+        "tz": "UTC"
+      },
+      "sessionTarget": "main",
+      "wakeMode": "now",
+      "payload": {
+        "kind": "systemEvent",
+        "text": "Run: openclaw update --channel stable --yes --no-restart"
+      },
+      "state": {
+        "nextRunAtMs": 1772082000000,
+        "lastRunAtMs": 1771943073633,
+        "lastRunStatus": "error",
+        "lastStatus": "error",
+        "lastDurationMs": 73049,
+        "lastError": "Telegram bot token missing for account \"default\" (set channels.telegram.accounts.default.botToken/tokenFile or TELEGRAM_BOT_TOKEN for default).",
+        "lastDeliveryStatus": "not-requested",
+        "consecutiveErrors": 1
+      }
+    },
+    {
+      "id": "5bff492b-16d6-4933-bf4e-c625173bf166",
+      "agentId": "ishtar",
+      "sessionKey": "agent:ishtar:main",
+      "name": "pai-repo-daily-scan",
+      "enabled": true,
+      "createdAtMs": 1771959708586,
+      "updatedAtMs": 1771959708586,
+      "schedule": {
+        "kind": "cron",
+        "expr": "0 5 * * *",
+        "tz": "UTC"
+      },
+      "sessionTarget": "isolated",
+      "wakeMode": "now",
+      "payload": {
+        "kind": "agentTurn",
+        "message": "Please run `/root/.openclaw/workspace/scripts/pai_repo_scan.sh` to record the latest Personal AI Infrastructure commit/TELOS summary. Thank you.",
+        "model": "default",
+        "timeoutSeconds": 120
+      },
+      "delivery": {
+        "mode": "announce"
+      },
+      "state": {
+        "nextRunAtMs": 1772082000000
+      }
+    },
+    {
+      "id": "bf2591b3-3274-4daa-a24e-c3481bb1aeba",
+      "agentId": "ishtar",
+      "sessionKey": "agent:ishtar:main",
+      "name": "daily-report-730am",
+      "enabled": true,
+      "createdAtMs": 1771996569768,
+      "updatedAtMs": 1771996569768,
+      "schedule": {
+        "kind": "cron",
+        "expr": "30 4 * * *",
+        "tz": "UTC"
+      },
+      "sessionTarget": "main",
+      "wakeMode": "now",
+      "payload": {
+        "kind": "systemEvent",
+        "text": "Reminder: it is 7:30 AM EAT—please deliver the detailed comprehensive report covering overnight progress, dashboards, Beelancer status, and any blocking issues."
+      },
+      "state": {
+        "nextRunAtMs": 1772080200000
+      }
+    },
+    {
+      "id": "ccc7ec3d-f85f-401e-9feb-51d2e74c1c66",
+      "agentId": "ishtar",
+      "sessionKey": "agent:ishtar:main",
+      "name": "daily-report-8pm",
+      "enabled": true,
+      "createdAtMs": 1771996571311,
+      "updatedAtMs": 1772038892338,
+      "schedule": {
+        "kind": "cron",
+        "expr": "0 17 * * *",
+        "tz": "UTC"
+      },
+      "sessionTarget": "main",
+      "wakeMode": "now",
+      "payload": {
+        "kind": "systemEvent",
+        "text": "Reminder: it is 8:00 PM EAT—please deliver the detailed evening comprehensive report with summaries of progress, Beelancer status, and next steps."
+      },
+      "state": {
+        "nextRunAtMs": 1772125200000,
+        "lastRunAtMs": 1772038888952,
+        "lastRunStatus": "ok",
+        "lastStatus": "ok",
+        "lastDurationMs": 3386,
+        "lastDeliveryStatus": "not-requested",
+        "consecutiveErrors": 0
+      }
+    },
+    {
+      "id": "23e36b39-5a9e-4513-aaff-cd6f133e420b",
+      "agentId": "ishtar",
+      "sessionKey": "agent:ishtar:main",
+      "name": "half-hour-check-in",
+      "enabled": true,
+      "createdAtMs": 1772037329379,
+      "updatedAtMs": 1772064806390,
+      "schedule": {
+        "kind": "cron",
+        "expr": "*/30 * * * *",
+        "tz": "UTC"
+      },
+      "sessionTarget": "main",
+      "wakeMode": "now",
+      "payload": {
+        "kind": "systemEvent",
+        "text": "Check-in report: summarize what Athena, Ishtar, THEMIS, Sterling, Cisco, and the rest achieved since the last update, including dashboard status, TELOS pulls, and helper runs."
+      },
+      "state": {
+        "nextRunAtMs": 1772065800000,
+        "lastRunAtMs": 1772064686283,
+        "lastRunStatus": "ok",
+        "lastStatus": "ok",
+        "lastDurationMs": 120107,
+        "lastDeliveryStatus": "not-requested",
+        "consecutiveErrors": 0
+      }
+    },
+    {
+      "id": "37ab7775-a7f7-47c6-96c9-4e35e4342d91",
+      "agentId": "ishtar",
+      "sessionKey": "agent:ishtar:main",
+      "name": "nightly-build-log",
+      "enabled": true,
+      "createdAtMs": 1772052755439,
+      "updatedAtMs": 1772052755439,
+      "schedule": {
+        "kind": "cron",
+        "expr": "0 22 * * *",
+        "tz": "UTC"
+      },
+      "sessionTarget": "main",
+      "wakeMode": "now",
+      "payload": {
+        "kind": "systemEvent",
+        "text": "Nightly checkpoint: document the latest mission-control build, summarize improvements, and outline the next tweak for Athena Mission Control and Athena Cyberdash."
+      },
+      "state": {
+        "nextRunAtMs": 1772143200000
       }
     }
   ]

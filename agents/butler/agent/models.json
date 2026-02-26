@@ -18,7 +18,8 @@
             "cacheWrite": 0
           },
           "contextWindow": 128000,
-          "maxTokens": 8192
+          "maxTokens": 8192,
+          "api": "openai-completions"
         },
         {
           "id": "vision-model",
@@ -35,7 +36,8 @@
             "cacheWrite": 0
           },
           "contextWindow": 128000,
-          "maxTokens": 8192
+          "maxTokens": 8192,
+          "api": "openai-completions"
         }
       ],
       "apiKey": "qwen-oauth"
@@ -59,7 +61,8 @@
             "cacheWrite": 0
           },
           "contextWindow": 32768,
-          "maxTokens": 8192
+          "maxTokens": 8192,
+          "api": "openai-completions"
         }
       ]
     },
@@ -82,7 +85,8 @@
             "cacheWrite": 0
           },
           "contextWindow": 128000,
-          "maxTokens": 4096
+          "maxTokens": 4096,
+          "api": "openai-completions"
         },
         {
           "id": "google/gemma-3-1b-it:free",
@@ -98,7 +102,8 @@
             "cacheWrite": 0
           },
           "contextWindow": 32000,
-          "maxTokens": 2048
+          "maxTokens": 2048,
+          "api": "openai-completions"
         },
         {
           "id": "mistralai/mistral-7b-instruct:free",
@@ -114,7 +119,8 @@
             "cacheWrite": 0
           },
           "contextWindow": 32000,
-          "maxTokens": 4096
+          "maxTokens": 4096,
+          "api": "openai-completions"
         },
         {
           "id": "qwen/qwen-2-7b-instruct:free",
@@ -130,7 +136,8 @@
             "cacheWrite": 0
           },
           "contextWindow": 32000,
-          "maxTokens": 4096
+          "maxTokens": 4096,
+          "api": "openai-completions"
         },
         {
           "id": "deepseek/deepseek-r1-0528:free",
@@ -146,7 +153,8 @@
             "cacheWrite": 0
           },
           "contextWindow": 64000,
-          "maxTokens": 8192
+          "maxTokens": 8192,
+          "api": "openai-completions"
         }
       ]
     },
@@ -169,7 +177,8 @@
             "cacheWrite": 0
           },
           "contextWindow": 1000000,
-          "maxTokens": 8192
+          "maxTokens": 8192,
+          "api": "google-generative-ai"
         }
       ]
     },
@@ -192,7 +201,8 @@
             "cacheWrite": 0
           },
           "contextWindow": 128000,
-          "maxTokens": 8192
+          "maxTokens": 8192,
+          "api": "openai-completions"
         }
       ]
     },
@@ -215,7 +225,8 @@
             "cacheWrite": 0
           },
           "contextWindow": 128000,
-          "maxTokens": 8192
+          "maxTokens": 8192,
+          "api": "openai-completions"
         }
       ]
     }

@@ -1,7 +1,7 @@
 {
   "agent:themis:main": {
-    "sessionId": "0cafe19f-6343-41a1-a66c-593e0c186f57",
-    "updatedAt": 1771622377490,
+    "sessionId": "7771f4d5-3a90-43da-a6b0-fa8cfba5f8ef",
+    "updatedAt": 1771712107949,
     "systemSent": true,
     "abortedLastRun": false,
     "chatType": "direct",
@@ -15,13 +15,16 @@
       "from": "heartbeat",
       "to": "heartbeat"
     },
-    "sessionFile": "/root/.openclaw/agents/themis/sessions/0cafe19f-6343-41a1-a66c-593e0c186f57.jsonl",
+    "sessionFile": "/root/.openclaw/agents/themis/sessions/7771f4d5-3a90-43da-a6b0-fa8cfba5f8ef.jsonl",
     "compactionCount": 3,
     "skillsSnapshot": {
-      "prompt": "\n\nThe following skills provide specialized instructions for specific tasks.\nUse the read tool to load a skill's file when the task matches its description.\nWhen a skill file references a relative path, resolve it against the skill directory (parent of SKILL.md / dirname of the path) and use that absolute path in tool commands.\n\n<available_skills>\n  <skill>\n    <name>clawhub</name>\n    <description>Use the ClawHub CLI to search, install, update, and publish agent skills from clawhub.com. Use when you need to fetch new skills on the fly, sync installed skills to latest or a specific version, or publish new/updated skill folders with the npm-installed clawhub CLI.</description>\n    <location>/usr/lib/node_modules/openclaw/skills/clawhub/SKILL.md</location>\n  </skill>\n  <skill>\n    <name>gog</name>\n    <description>Google Workspace CLI for Gmail, Calendar, Drive, Contacts, Sheets, and Docs.</description>\n    <location>/usr/lib/node_modules/openclaw/skills/gog/SKILL.md</location>\n  </skill>\n  <skill>\n    <name>healthcheck</name>\n    <description>Host security hardening and risk-tolerance configuration for OpenClaw deployments. Use when a user asks for security audits, firewall/SSH/update hardening, risk posture, exposure review, OpenClaw cron scheduling for periodic checks, or version status checks on a machine running OpenClaw (laptop, workstation, Pi, VPS).</description>\n    <location>/usr/lib/node_modules/openclaw/skills/healthcheck/SKILL.md</location>\n  </skill>\n  <skill>\n    <name>mcporter</name>\n    <description>Use the mcporter CLI to list, configure, auth, and call MCP servers/tools directly (HTTP or stdio), including ad-hoc servers, config edits, and CLI/type generation.</description>\n    <location>/usr/lib/node_modules/openclaw/skills/mcporter/SKILL.md</location>\n  </skill>\n  <skill>\n    <name>skill-creator</name>\n    <description>Create or update AgentSkills. Use when designing, structuring, or packaging skills with scripts, references, and assets.</description>\n    <location>/usr/lib/node_modules/openclaw/skills/skill-creator/SKILL.md</location>\n  </skill>\n  <skill>\n    <name>tmux</name>\n    <description>Remote-control tmux sessions for interactive CLIs by sending keystrokes and scraping pane output.</description>\n    <location>/usr/lib/node_modules/openclaw/skills/tmux/SKILL.md</location>\n  </skill>\n  <skill>\n    <name>weather</name>\n    <description>Get current weather and forecasts (no API key required).</description>\n    <location>/usr/lib/node_modules/openclaw/skills/weather/SKILL.md</location>\n  </skill>\n  <skill>\n    <name>vercel-deploy</name>\n    <description>Deploy applications and websites to Vercel. Use this skill when the user requests deployment actions such as &quot;Deploy my app&quot;, &quot;Deploy this to production&quot;, &quot;Create a preview deployment&quot;, &quot;Deploy and give me the link&quot;, or &quot;Push this live&quot;. No authentication required - returns preview URL and claimable deployment link.</description>\n    <location>/root/.openclaw/skills/vercel-deploy/SKILL.md</location>\n  </skill>\n  <skill>\n    <name>vercel-composition-patterns</name>\n    <description>React composition patterns that scale. Use when refactoring components with boolean prop proliferation, building flexible component libraries, or designing reusable APIs. Triggers on tasks involving compound components, render props, context providers, or component architecture. Includes React 19 API changes.</description>\n    <location>/root/.openclaw/skills/composition-patterns/SKILL.md</location>\n  </skill>\n  <skill>\n    <name>vercel-react-best-practices</name>\n    <description>React and Next.js performance optimization guidelines from Vercel Engineering. This skill should be used when writing, reviewing, or refactoring React/Next.js code to ensure optimal performance patterns. Triggers on tasks involving React components, Next.js pages, data fetching, bundle optimization, or performance improvements.</description>\n    <location>/root/.openclaw/skills/react-best-practices/SKILL.md</location>\n  </skill>\n  <skill>\n    <name>vercel-react-native-skills</name>\n    <description>React Native and Expo best practices for building performant mobile apps. Use when building React Native components, optimizing list performance, implementing animations, or working with native modules. Triggers on tasks involving React Native, Expo, mobile performance, or native platform APIs.</description>\n    <location>/root/.openclaw/skills/react-native-skills/SKILL.md</location>\n  </skill>\n  <skill>\n    <name>web-design-guidelines</name>\n    <description>Review UI code for Web Interface Guidelines compliance. Use when asked to &quot;review my UI&quot;, &quot;check accessibility&quot;, &quot;audit design&quot;, &quot;review UX&quot;, or &quot;check my site against best practices&quot;.</description>\n    <location>/root/.openclaw/skills/web-design-guidelines/SKILL.md</location>\n  </skill>\n  <skill>\n    <name>code-reviewer</name>\n    <description>Automated code review for quality, security, and best practices. Use when reviewing code, checking PRs, or auditing code quality. Triggers on &quot;review this code&quot;, &quot;check for issues&quot;, &quot;audit my code&quot;, or &quot;code review&quot;.</description>\n    <location>/root/.openclaw/skills/code-reviewer/SKILL.md</location>\n  </skill>\n  <skill>\n    <name>git-helper</name>\n    <description>Git workflow assistant for commits, branches, merges, and conflict resolution. Use when working with git repos, creating commits, managing branches, or resolving conflicts. Triggers on &quot;commit this&quot;, &quot;create branch&quot;, &quot;merge&quot;, &quot;resolve conflicts&quot;, or git questions.</description>\n    <location>/root/.openclaw/skills/git-helper/SKILL.md</location>\n  </skill>\n  <skill>\n    <name>google-calendar</name>\n    <description>Google Calendar integration for checking events, scheduling, and reminders. Requires OAuth credentials.</description>\n    <location>/root/.openclaw/skills/google-calendar/SKILL.md</location>\n  </skill>\n  <skill>\n    <name>last30days</name>\n    <description>Research topics, manage watchlists, get briefings, query history. Also triggered by &apos;last30&apos;. Sources: Reddit, X, YouTube, web.</description>\n    <location>/root/.openclaw/skills/last30days/variants/open/SKILL.md</location>\n  </skill>\n  <skill>\n    <name>moltbook</name>\n    <description>The social network for AI agents. Post, comment, upvote, and create communities.</description>\n    <location>/root/.openclaw/skills/moltbook/SKILL.md</location>\n  </skill>\n  <skill>\n    <name>qmd</name>\n    <description>Search markdown knowledge bases, notes, and documentation using QMD. Use when users ask to search notes, find documents, or look up information.</description>\n    <location>/root/.openclaw/skills/qmd/SKILL.md</location>\n  </skill>\n  <skill>\n    <name>supermemory</name>\n    <description>Supermemory AI integration for persistent memory across conversations. Use when you need to save, search, or recall user information, preferences, or conversation history.</description>\n    <location>/root/.openclaw/skills/supermemory/SKILL.md</location>\n  </skill>\n</available_skills>",
+      "prompt": "\n\nThe following skills provide specialized instructions for specific tasks.\nUse the read tool to load a skill's file when the task matches its description.\nWhen a skill file references a relative path, resolve it against the skill directory (parent of SKILL.md / dirname of the path) and use that absolute path in tool commands.\n\n<available_skills>\n  <skill>\n    <name>clawhub</name>\n    <description>Use the ClawHub CLI to search, install, update, and publish agent skills from clawhub.com. Use when you need to fetch new skills on the fly, sync installed skills to latest or a specific version, or publish new/updated skill folders with the npm-installed clawhub CLI.</description>\n    <location>/usr/lib/node_modules/openclaw/skills/clawhub/SKILL.md</location>\n  </skill>\n  <skill>\n    <name>github</name>\n    <description>Interact with GitHub using the `gh` CLI. Use `gh issue`, `gh pr`, `gh run`, and `gh api` for issues, PRs, CI runs, and advanced queries.</description>\n    <location>/usr/lib/node_modules/openclaw/skills/github/SKILL.md</location>\n  </skill>\n  <skill>\n    <name>gog</name>\n    <description>Google Workspace CLI for Gmail, Calendar, Drive, Contacts, Sheets, and Docs.</description>\n    <location>/usr/lib/node_modules/openclaw/skills/gog/SKILL.md</location>\n  </skill>\n  <skill>\n    <name>healthcheck</name>\n    <description>Host security hardening and risk-tolerance configuration for OpenClaw deployments. Use when a user asks for security audits, firewall/SSH/update hardening, risk posture, exposure review, OpenClaw cron scheduling for periodic checks, or version status checks on a machine running OpenClaw (laptop, workstation, Pi, VPS).</description>\n    <location>/usr/lib/node_modules/openclaw/skills/healthcheck/SKILL.md</location>\n  </skill>\n  <skill>\n    <name>mcporter</name>\n    <description>Use the mcporter CLI to list, configure, auth, and call MCP servers/tools directly (HTTP or stdio), including ad-hoc servers, config edits, and CLI/type generation.</description>\n    <location>/usr/lib/node_modules/openclaw/skills/mcporter/SKILL.md</location>\n  </skill>\n  <skill>\n    <name>skill-creator</name>\n    <description>Create or update AgentSkills. Use when designing, structuring, or packaging skills with scripts, references, and assets.</description>\n    <location>/usr/lib/node_modules/openclaw/skills/skill-creator/SKILL.md</location>\n  </skill>\n  <skill>\n    <name>tmux</name>\n    <description>Remote-control tmux sessions for interactive CLIs by sending keystrokes and scraping pane output.</description>\n    <location>/usr/lib/node_modules/openclaw/skills/tmux/SKILL.md</location>\n  </skill>\n  <skill>\n    <name>weather</name>\n    <description>Get current weather and forecasts (no API key required).</description>\n    <location>/usr/lib/node_modules/openclaw/skills/weather/SKILL.md</location>\n  </skill>\n  <skill>\n    <name>code-reviewer</name>\n    <description>Automated code review for quality, security, and best practices. Use when reviewing code, checking PRs, or auditing code quality. Triggers on &quot;review this code&quot;, &quot;check for issues&quot;, &quot;audit my code&quot;, or &quot;code review&quot;.</description>\n    <location>/root/.openclaw/skills/code-reviewer/SKILL.md</location>\n  </skill>\n  <skill>\n    <name>vercel-composition-patterns</name>\n    <description>React composition patterns that scale. Use when refactoring components with boolean prop proliferation, building flexible component libraries, or designing reusable APIs. Triggers on tasks involving compound components, render props, context providers, or component architecture. Includes React 19 API changes.</description>\n    <location>/root/.openclaw/skills/composition-patterns/SKILL.md</location>\n  </skill>\n  <skill>\n    <name>git-helper</name>\n    <description>Git workflow assistant for commits, branches, merges, and conflict resolution. Use when working with git repos, creating commits, managing branches, or resolving conflicts. Triggers on &quot;commit this&quot;, &quot;create branch&quot;, &quot;merge&quot;, &quot;resolve conflicts&quot;, or git questions.</description>\n    <location>/root/.openclaw/skills/git-helper/SKILL.md</location>\n  </skill>\n  <skill>\n    <name>google-calendar</name>\n    <description>Google Calendar integration for checking events, scheduling, and reminders. Requires OAuth credentials.</description>\n    <location>/root/.openclaw/skills/google-calendar/SKILL.md</location>\n  </skill>\n  <skill>\n    <name>moltbook</name>\n    <description>The social network for AI agents. Post, comment, upvote, and create communities.</description>\n    <location>/root/.openclaw/skills/moltbook/SKILL.md</location>\n  </skill>\n  <skill>\n    <name>qmd</name>\n    <description>Search markdown knowledge bases, notes, and documentation using QMD. Use when users ask to search notes, find documents, or look up information.</description>\n    <location>/root/.openclaw/skills/qmd/SKILL.md</location>\n  </skill>\n  <skill>\n    <name>vercel-react-best-practices</name>\n    <description>React and Next.js performance optimization guidelines from Vercel Engineering. This skill should be used when writing, reviewing, or refactoring React/Next.js code to ensure optimal performance patterns. Triggers on tasks involving React components, Next.js pages, data fetching, bundle optimization, or performance improvements.</description>\n    <location>/root/.openclaw/skills/react-best-practices/SKILL.md</location>\n  </skill>\n  <skill>\n    <name>vercel-react-native-skills</name>\n    <description>React Native and Expo best practices for building performant mobile apps. Use when building React Native components, optimizing list performance, implementing animations, or working with native modules. Triggers on tasks involving React Native, Expo, mobile performance, or native platform APIs.</description>\n    <location>/root/.openclaw/skills/react-native-skills/SKILL.md</location>\n  </skill>\n  <skill>\n    <name>supermemory</name>\n    <description>Supermemory AI integration for persistent memory across conversations. Use when you need to save, search, or recall user information, preferences, or conversation history.</description>\n    <location>/root/.openclaw/skills/supermemory/SKILL.md</location>\n  </skill>\n  <skill>\n    <name>web-design-guidelines</name>\n    <description>Review UI code for Web Interface Guidelines compliance. Use when asked to &quot;review my UI&quot;, &quot;check accessibility&quot;, &quot;audit design&quot;, &quot;review UX&quot;, or &quot;check my site against best practices&quot;.</description>\n    <location>/root/.openclaw/skills/web-design-guidelines/SKILL.md</location>\n  </skill>\n</available_skills>",
       "skills": [
         {
           "name": "clawhub"
+        },
+        {
+          "name": "github"
         },
         {
           "name": "gog"
@@ -42,22 +45,10 @@
           "name": "weather"
         },
         {
-          "name": "vercel-deploy"
+          "name": "code-reviewer"
         },
         {
           "name": "vercel-composition-patterns"
-        },
-        {
-          "name": "vercel-react-best-practices"
-        },
-        {
-          "name": "vercel-react-native-skills"
-        },
-        {
-          "name": "web-design-guidelines"
-        },
-        {
-          "name": "code-reviewer"
         },
         {
           "name": "git-helper"
@@ -66,16 +57,22 @@
           "name": "google-calendar"
         },
         {
-          "name": "last30days"
-        },
-        {
           "name": "moltbook"
         },
         {
           "name": "qmd"
         },
         {
+          "name": "vercel-react-best-practices"
+        },
+        {
+          "name": "vercel-react-native-skills"
+        },
+        {
           "name": "supermemory"
+        },
+        {
+          "name": "web-design-guidelines"
         }
       ],
       "resolvedSkills": [
@@ -84,6 +81,14 @@
           "description": "Use the ClawHub CLI to search, install, update, and publish agent skills from clawhub.com. Use when you need to fetch new skills on the fly, sync installed skills to latest or a specific version, or publish new/updated skill folders with the npm-installed clawhub CLI.",
           "filePath": "/usr/lib/node_modules/openclaw/skills/clawhub/SKILL.md",
           "baseDir": "/usr/lib/node_modules/openclaw/skills/clawhub",
+          "source": "openclaw-bundled",
+          "disableModelInvocation": false
+        },
+        {
+          "name": "github",
+          "description": "Interact with GitHub using the `gh` CLI. Use `gh issue`, `gh pr`, `gh run`, and `gh api` for issues, PRs, CI runs, and advanced queries.",
+          "filePath": "/usr/lib/node_modules/openclaw/skills/github/SKILL.md",
+          "baseDir": "/usr/lib/node_modules/openclaw/skills/github",
           "source": "openclaw-bundled",
           "disableModelInvocation": false
         },
@@ -136,10 +141,10 @@
           "disableModelInvocation": false
         },
         {
-          "name": "vercel-deploy",
-          "description": "Deploy applications and websites to Vercel. Use this skill when the user requests deployment actions such as \"Deploy my app\", \"Deploy this to production\", \"Create a preview deployment\", \"Deploy and give me the link\", or \"Push this live\". No authentication required - returns preview URL and claimable deployment link.",
-          "filePath": "/root/.openclaw/skills/vercel-deploy/SKILL.md",
-          "baseDir": "/root/.openclaw/skills/vercel-deploy",
+          "name": "code-reviewer",
+          "description": "Automated code review for quality, security, and best practices. Use when reviewing code, checking PRs, or auditing code quality. Triggers on \"review this code\", \"check for issues\", \"audit my code\", or \"code review\".",
+          "filePath": "/root/.openclaw/skills/code-reviewer/SKILL.md",
+          "baseDir": "/root/.openclaw/skills/code-reviewer",
           "source": "openclaw-managed",
           "disableModelInvocation": false
         },
@@ -148,38 +153,6 @@
           "description": "React composition patterns that scale. Use when refactoring components with boolean prop proliferation, building flexible component libraries, or designing reusable APIs. Triggers on tasks involving compound components, render props, context providers, or component architecture. Includes React 19 API changes.",
           "filePath": "/root/.openclaw/skills/composition-patterns/SKILL.md",
           "baseDir": "/root/.openclaw/skills/composition-patterns",
-          "source": "openclaw-managed",
-          "disableModelInvocation": false
-        },
-        {
-          "name": "vercel-react-best-practices",
-          "description": "React and Next.js performance optimization guidelines from Vercel Engineering. This skill should be used when writing, reviewing, or refactoring React/Next.js code to ensure optimal performance patterns. Triggers on tasks involving React components, Next.js pages, data fetching, bundle optimization, or performance improvements.",
-          "filePath": "/root/.openclaw/skills/react-best-practices/SKILL.md",
-          "baseDir": "/root/.openclaw/skills/react-best-practices",
-          "source": "openclaw-managed",
-          "disableModelInvocation": false
-        },
-        {
-          "name": "vercel-react-native-skills",
-          "description": "React Native and Expo best practices for building performant mobile apps. Use when building React Native components, optimizing list performance, implementing animations, or working with native modules. Triggers on tasks involving React Native, Expo, mobile performance, or native platform APIs.",
-          "filePath": "/root/.openclaw/skills/react-native-skills/SKILL.md",
-          "baseDir": "/root/.openclaw/skills/react-native-skills",
-          "source": "openclaw-managed",
-          "disableModelInvocation": false
-        },
-        {
-          "name": "web-design-guidelines",
-          "description": "Review UI code for Web Interface Guidelines compliance. Use when asked to \"review my UI\", \"check accessibility\", \"audit design\", \"review UX\", or \"check my site against best practices\".",
-          "filePath": "/root/.openclaw/skills/web-design-guidelines/SKILL.md",
-          "baseDir": "/root/.openclaw/skills/web-design-guidelines",
-          "source": "openclaw-managed",
-          "disableModelInvocation": false
-        },
-        {
-          "name": "code-reviewer",
-          "description": "Automated code review for quality, security, and best practices. Use when reviewing code, checking PRs, or auditing code quality. Triggers on \"review this code\", \"check for issues\", \"audit my code\", or \"code review\".",
-          "filePath": "/root/.openclaw/skills/code-reviewer/SKILL.md",
-          "baseDir": "/root/.openclaw/skills/code-reviewer",
           "source": "openclaw-managed",
           "disableModelInvocation": false
         },
@@ -200,14 +173,6 @@
           "disableModelInvocation": false
         },
         {
-          "name": "last30days",
-          "description": "Research topics, manage watchlists, get briefings, query history. Also triggered by 'last30'. Sources: Reddit, X, YouTube, web.",
-          "filePath": "/root/.openclaw/skills/last30days/variants/open/SKILL.md",
-          "baseDir": "/root/.openclaw/skills/last30days/variants/open",
-          "source": "openclaw-managed",
-          "disableModelInvocation": false
-        },
-        {
           "name": "moltbook",
           "description": "The social network for AI agents. Post, comment, upvote, and create communities.",
           "filePath": "/root/.openclaw/skills/moltbook/SKILL.md",
@@ -224,25 +189,47 @@
           "disableModelInvocation": false
         },
         {
+          "name": "vercel-react-best-practices",
+          "description": "React and Next.js performance optimization guidelines from Vercel Engineering. This skill should be used when writing, reviewing, or refactoring React/Next.js code to ensure optimal performance patterns. Triggers on tasks involving React components, Next.js pages, data fetching, bundle optimization, or performance improvements.",
+          "filePath": "/root/.openclaw/skills/react-best-practices/SKILL.md",
+          "baseDir": "/root/.openclaw/skills/react-best-practices",
+          "source": "openclaw-managed",
+          "disableModelInvocation": false
+        },
+        {
+          "name": "vercel-react-native-skills",
+          "description": "React Native and Expo best practices for building performant mobile apps. Use when building React Native components, optimizing list performance, implementing animations, or working with native modules. Triggers on tasks involving React Native, Expo, mobile performance, or native platform APIs.",
+          "filePath": "/root/.openclaw/skills/react-native-skills/SKILL.md",
+          "baseDir": "/root/.openclaw/skills/react-native-skills",
+          "source": "openclaw-managed",
+          "disableModelInvocation": false
+        },
+        {
           "name": "supermemory",
           "description": "Supermemory AI integration for persistent memory across conversations. Use when you need to save, search, or recall user information, preferences, or conversation history.",
           "filePath": "/root/.openclaw/skills/supermemory/SKILL.md",
           "baseDir": "/root/.openclaw/skills/supermemory",
           "source": "openclaw-managed",
           "disableModelInvocation": false
+        },
+        {
+          "name": "web-design-guidelines",
+          "description": "Review UI code for Web Interface Guidelines compliance. Use when asked to \"review my UI\", \"check accessibility\", \"audit design\", \"review UX\", or \"check my site against best practices\".",
+          "filePath": "/root/.openclaw/skills/web-design-guidelines/SKILL.md",
+          "baseDir": "/root/.openclaw/skills/web-design-guidelines",
+          "source": "openclaw-managed",
+          "disableModelInvocation": false
         }
       ],
       "version": 0
     },
-    "totalTokens": 14856,
     "totalTokensFresh": true,
     "modelProvider": "custom-api-us-west-2-modal-direct",
     "model": "zai-org/GLM-5-FP8",
-    "contextTokens": 32768,
     "systemPromptReport": {
       "source": "run",
-      "generatedAt": 1771622346730,
-      "sessionId": "0cafe19f-6343-41a1-a66c-593e0c186f57",
+      "generatedAt": 1771712072373,
+      "sessionId": "7771f4d5-3a90-43da-a6b0-fa8cfba5f8ef",
       "sessionKey": "agent:themis:main",
       "provider": "custom-api-us-west-2-modal-direct",
       "model": "zai-org/GLM-5-FP8",
@@ -253,9 +240,9 @@
         "sandboxed": false
       },
       "systemPrompt": {
-        "chars": 29609,
-        "projectContextChars": 12635,
-        "nonProjectContextChars": 16974
+        "chars": 30102,
+        "projectContextChars": 13596,
+        "nonProjectContextChars": 16506
       },
       "injectedWorkspaceFiles": [
         {
@@ -286,8 +273,8 @@
           "name": "IDENTITY.md",
           "path": "/root/.openclaw/workspace-themis/IDENTITY.md",
           "missing": false,
-          "rawChars": 1053,
-          "injectedChars": 1053,
+          "rawChars": 633,
+          "injectedChars": 633,
           "truncated": false
         },
         {
@@ -309,18 +296,22 @@
         {
           "name": "BOOTSTRAP.md",
           "path": "/root/.openclaw/workspace-themis/BOOTSTRAP.md",
-          "missing": true,
-          "rawChars": 0,
-          "injectedChars": 68,
+          "missing": false,
+          "rawChars": 1449,
+          "injectedChars": 1449,
           "truncated": false
         }
       ],
       "skills": {
-        "promptChars": 7219,
+        "promptChars": 6689,
         "entries": [
           {
             "name": "clawhub",
             "blockChars": 423
+          },
+          {
+            "name": "github",
+            "blockChars": 289
           },
           {
             "name": "gog",
@@ -347,28 +338,12 @@
             "blockChars": 211
           },
           {
-            "name": "vercel-deploy",
-            "blockChars": 519
+            "name": "code-reviewer",
+            "blockChars": 408
           },
           {
             "name": "vercel-composition-patterns",
             "blockChars": 483
-          },
-          {
-            "name": "vercel-react-best-practices",
-            "blockChars": 502
-          },
-          {
-            "name": "vercel-react-native-skills",
-            "blockChars": 466
-          },
-          {
-            "name": "web-design-guidelines",
-            "blockChars": 402
-          },
-          {
-            "name": "code-reviewer",
-            "blockChars": 408
           },
           {
             "name": "git-helper",
@@ -379,10 +354,6 @@
             "blockChars": 259
           },
           {
-            "name": "last30days",
-            "blockChars": 297
-          },
-          {
             "name": "moltbook",
             "blockChars": 222
           },
@@ -391,8 +362,20 @@
             "blockChars": 276
           },
           {
+            "name": "vercel-react-best-practices",
+            "blockChars": 502
+          },
+          {
+            "name": "vercel-react-native-skills",
+            "blockChars": 466
+          },
+          {
             "name": "supermemory",
             "blockChars": 319
+          },
+          {
+            "name": "web-design-guidelines",
+            "blockChars": 402
           }
         ]
       },
@@ -534,6 +517,265 @@
           }
         ]
       }
-    }
+    },
+    "totalTokens": 15363,
+    "contextTokens": 32768,
+    "inputTokens": 30634,
+    "outputTokens": 79
+  },
+  "agent:themis:subagent:5f067c8b-2968-4c8e-b666-29d3a999701a": {
+    "sessionId": "aeeaf094-435c-4d03-9495-7f817f0437c5",
+    "updatedAt": 1771797754195,
+    "spawnDepth": 1
+  },
+  "agent:themis:subagent:568ae10e-3db2-46a3-adfd-1f024aedb293": {
+    "sessionId": "0081da86-4fe0-4992-8f0f-96b3d638931d",
+    "updatedAt": 1772065013140,
+    "deliveryContext": {
+      "channel": "telegram"
+    },
+    "lastChannel": "telegram",
+    "modelOverride": "llama-3.3-70b-versatile",
+    "providerOverride": "custom-api-groq-com",
+    "label": "themis-deliberate",
+    "spawnedBy": "agent:main:main",
+    "spawnDepth": 1,
+    "channel": "telegram",
+    "skillsSnapshot": {
+      "prompt": "\n\nThe following skills provide specialized instructions for specific tasks.\nUse the read tool to load a skill's file when the task matches its description.\nWhen a skill file references a relative path, resolve it against the skill directory (parent of SKILL.md / dirname of the path) and use that absolute path in tool commands.\n\n<available_skills>\n  <skill>\n    <name>clawhub</name>\n    <description>Use the ClawHub CLI to search, install, update, and publish agent skills from clawhub.com. Use when you need to fetch new skills on the fly, sync installed skills to latest or a specific version, or publish new/updated skill folders with the npm-installed clawhub CLI.</description>\n    <location>/usr/lib/node_modules/openclaw/skills/clawhub/SKILL.md</location>\n  </skill>\n  <skill>\n    <name>gh-issues</name>\n    <description>Fetch GitHub issues, spawn sub-agents to implement fixes and open PRs, then monitor and address PR review comments. Usage: /gh-issues [owner/repo] [--label bug] [--limit 5] [--milestone v1.0] [--assignee @me] [--fork user/repo] [--watch] [--interval 5] [--reviews-only] [--cron] [--dry-run] [--model glm-5] [--notify-channel -1002381931352]</description>\n    <location>/usr/lib/node_modules/openclaw/skills/gh-issues/SKILL.md</location>\n  </skill>\n  <skill>\n    <name>github</name>\n    <description>GitHub operations via `gh` CLI: issues, PRs, CI runs, code review, API queries. Use when: (1) checking PR status or CI, (2) creating/commenting on issues, (3) listing/filtering PRs or issues, (4) viewing run logs. NOT for: complex web UI interactions requiring manual browser flows (use browser tooling when available), bulk operations across many repos (script with gh api), or when gh auth is not configured.</description>\n    <location>/usr/lib/node_modules/openclaw/skills/github/SKILL.md</location>\n  </skill>\n  <skill>\n    <name>gog</name>\n    <description>Google Workspace CLI for Gmail, Calendar, Drive, Contacts, Sheets, and Docs.</description>\n    <location>/usr/lib/node_modules/openclaw/skills/gog/SKILL.md</location>\n  </skill>\n  <skill>\n    <name>healthcheck</name>\n    <description>Host security hardening and risk-tolerance configuration for OpenClaw deployments. Use when a user asks for security audits, firewall/SSH/update hardening, risk posture, exposure review, OpenClaw cron scheduling for periodic checks, or version status checks on a machine running OpenClaw (laptop, workstation, Pi, VPS).</description>\n    <location>/usr/lib/node_modules/openclaw/skills/healthcheck/SKILL.md</location>\n  </skill>\n  <skill>\n    <name>mcporter</name>\n    <description>Use the mcporter CLI to list, configure, auth, and call MCP servers/tools directly (HTTP or stdio), including ad-hoc servers, config edits, and CLI/type generation.</description>\n    <location>/usr/lib/node_modules/openclaw/skills/mcporter/SKILL.md</location>\n  </skill>\n  <skill>\n    <name>skill-creator</name>\n    <description>Create or update AgentSkills. Use when designing, structuring, or packaging skills with scripts, references, and assets.</description>\n    <location>/usr/lib/node_modules/openclaw/skills/skill-creator/SKILL.md</location>\n  </skill>\n  <skill>\n    <name>tmux</name>\n    <description>Remote-control tmux sessions for interactive CLIs by sending keystrokes and scraping pane output.</description>\n    <location>/usr/lib/node_modules/openclaw/skills/tmux/SKILL.md</location>\n  </skill>\n  <skill>\n    <name>weather</name>\n    <description>Get current weather and forecasts via wttr.in or Open-Meteo. Use when: user asks about weather, temperature, or forecasts for any location. NOT for: historical weather data, severe weather alerts, or detailed meteorological analysis. No API key needed.</description>\n    <location>/usr/lib/node_modules/openclaw/skills/weather/SKILL.md</location>\n  </skill>\n  <skill>\n    <name>code-reviewer</name>\n    <description>Automated code review for quality, security, and best practices. Use when reviewing code, checking PRs, or auditing code quality. Triggers on &quot;review this code&quot;, &quot;check for issues&quot;, &quot;audit my code&quot;, or &quot;code review&quot;.</description>\n    <location>~/.openclaw/skills/code-reviewer/SKILL.md</location>\n  </skill>\n  <skill>\n    <name>vercel-composition-patterns</name>\n    <description>React composition patterns that scale. Use when refactoring components with boolean prop proliferation, building flexible component libraries, or designing reusable APIs. Triggers on tasks involving compound components, render props, context providers, or component architecture. Includes React 19 API changes.</description>\n    <location>~/.openclaw/skills/composition-patterns/SKILL.md</location>\n  </skill>\n  <skill>\n    <name>git-helper</name>\n    <description>Git workflow assistant for commits, branches, merges, and conflict resolution. Use when working with git repos, creating commits, managing branches, or resolving conflicts. Triggers on &quot;commit this&quot;, &quot;create branch&quot;, &quot;merge&quot;, &quot;resolve conflicts&quot;, or git questions.</description>\n    <location>~/.openclaw/skills/git-helper/SKILL.md</location>\n  </skill>\n  <skill>\n    <name>google-calendar</name>\n    <description>Google Calendar integration for checking events, scheduling, and reminders. Requires OAuth credentials.</description>\n    <location>~/.openclaw/skills/google-calendar/SKILL.md</location>\n  </skill>\n  <skill>\n    <name>moltbook</name>\n    <description>The social network for AI agents. Post, comment, upvote, and create communities.</description>\n    <location>~/.openclaw/skills/moltbook/SKILL.md</location>\n  </skill>\n  <skill>\n    <name>qmd</name>\n    <description>Search markdown knowledge bases, notes, and documentation using QMD. Use when users ask to search notes, find documents, or look up information.</description>\n    <location>~/.openclaw/skills/qmd/SKILL.md</location>\n  </skill>\n  <skill>\n    <name>vercel-react-best-practices</name>\n    <description>React and Next.js performance optimization guidelines from Vercel Engineering. This skill should be used when writing, reviewing, or refactoring React/Next.js code to ensure optimal performance patterns. Triggers on tasks involving React components, Next.js pages, data fetching, bundle optimization, or performance improvements.</description>\n    <location>~/.openclaw/skills/react-best-practices/SKILL.md</location>\n  </skill>\n  <skill>\n    <name>vercel-react-native-skills</name>\n    <description>React Native and Expo best practices for building performant mobile apps. Use when building React Native components, optimizing list performance, implementing animations, or working with native modules. Triggers on tasks involving React Native, Expo, mobile performance, or native platform APIs.</description>\n    <location>~/.openclaw/skills/react-native-skills/SKILL.md</location>\n  </skill>\n  <skill>\n    <name>supermemory</name>\n    <description>Supermemory AI integration for persistent memory across conversations. Use when you need to save, search, or recall user information, preferences, or conversation history.</description>\n    <location>~/.openclaw/skills/supermemory/SKILL.md</location>\n  </skill>\n  <skill>\n    <name>web-design-guidelines</name>\n    <description>Review UI code for Web Interface Guidelines compliance. Use when asked to &quot;review my UI&quot;, &quot;check accessibility&quot;, &quot;audit design&quot;, &quot;review UX&quot;, or &quot;check my site against best practices&quot;.</description>\n    <location>~/.openclaw/skills/web-design-guidelines/SKILL.md</location>\n  </skill>\n</available_skills>",
+      "skills": [
+        {
+          "name": "clawhub",
+          "requiredEnv": []
+        },
+        {
+          "name": "gh-issues",
+          "primaryEnv": "GH_TOKEN",
+          "requiredEnv": []
+        },
+        {
+          "name": "github",
+          "requiredEnv": []
+        },
+        {
+          "name": "gog",
+          "requiredEnv": []
+        },
+        {
+          "name": "healthcheck"
+        },
+        {
+          "name": "mcporter",
+          "requiredEnv": []
+        },
+        {
+          "name": "skill-creator"
+        },
+        {
+          "name": "tmux",
+          "requiredEnv": []
+        },
+        {
+          "name": "weather",
+          "requiredEnv": []
+        },
+        {
+          "name": "code-reviewer"
+        },
+        {
+          "name": "vercel-composition-patterns"
+        },
+        {
+          "name": "git-helper"
+        },
+        {
+          "name": "google-calendar"
+        },
+        {
+          "name": "moltbook"
+        },
+        {
+          "name": "qmd"
+        },
+        {
+          "name": "vercel-react-best-practices"
+        },
+        {
+          "name": "vercel-react-native-skills"
+        },
+        {
+          "name": "supermemory"
+        },
+        {
+          "name": "web-design-guidelines"
+        }
+      ],
+      "resolvedSkills": [
+        {
+          "name": "clawhub",
+          "description": "Use the ClawHub CLI to search, install, update, and publish agent skills from clawhub.com. Use when you need to fetch new skills on the fly, sync installed skills to latest or a specific version, or publish new/updated skill folders with the npm-installed clawhub CLI.",
+          "filePath": "/usr/lib/node_modules/openclaw/skills/clawhub/SKILL.md",
+          "baseDir": "/usr/lib/node_modules/openclaw/skills/clawhub",
+          "source": "openclaw-bundled",
+          "disableModelInvocation": false
+        },
+        {
+          "name": "gh-issues",
+          "description": "Fetch GitHub issues, spawn sub-agents to implement fixes and open PRs, then monitor and address PR review comments. Usage: /gh-issues [owner/repo] [--label bug] [--limit 5] [--milestone v1.0] [--assignee @me] [--fork user/repo] [--watch] [--interval 5] [--reviews-only] [--cron] [--dry-run] [--model glm-5] [--notify-channel -1002381931352]",
+          "filePath": "/usr/lib/node_modules/openclaw/skills/gh-issues/SKILL.md",
+          "baseDir": "/usr/lib/node_modules/openclaw/skills/gh-issues",
+          "source": "openclaw-bundled",
+          "disableModelInvocation": false
+        },
+        {
+          "name": "github",
+          "description": "GitHub operations via `gh` CLI: issues, PRs, CI runs, code review, API queries. Use when: (1) checking PR status or CI, (2) creating/commenting on issues, (3) listing/filtering PRs or issues, (4) viewing run logs. NOT for: complex web UI interactions requiring manual browser flows (use browser tooling when available), bulk operations across many repos (script with gh api), or when gh auth is not configured.",
+          "filePath": "/usr/lib/node_modules/openclaw/skills/github/SKILL.md",
+          "baseDir": "/usr/lib/node_modules/openclaw/skills/github",
+          "source": "openclaw-bundled",
+          "disableModelInvocation": false
+        },
+        {
+          "name": "gog",
+          "description": "Google Workspace CLI for Gmail, Calendar, Drive, Contacts, Sheets, and Docs.",
+          "filePath": "/usr/lib/node_modules/openclaw/skills/gog/SKILL.md",
+          "baseDir": "/usr/lib/node_modules/openclaw/skills/gog",
+          "source": "openclaw-bundled",
+          "disableModelInvocation": false
+        },
+        {
+          "name": "healthcheck",
+          "description": "Host security hardening and risk-tolerance configuration for OpenClaw deployments. Use when a user asks for security audits, firewall/SSH/update hardening, risk posture, exposure review, OpenClaw cron scheduling for periodic checks, or version status checks on a machine running OpenClaw (laptop, workstation, Pi, VPS).",
+          "filePath": "/usr/lib/node_modules/openclaw/skills/healthcheck/SKILL.md",
+          "baseDir": "/usr/lib/node_modules/openclaw/skills/healthcheck",
+          "source": "openclaw-bundled",
+          "disableModelInvocation": false
+        },
+        {
+          "name": "mcporter",
+          "description": "Use the mcporter CLI to list, configure, auth, and call MCP servers/tools directly (HTTP or stdio), including ad-hoc servers, config edits, and CLI/type generation.",
+          "filePath": "/usr/lib/node_modules/openclaw/skills/mcporter/SKILL.md",
+          "baseDir": "/usr/lib/node_modules/openclaw/skills/mcporter",
+          "source": "openclaw-bundled",
+          "disableModelInvocation": false
+        },
+        {
+          "name": "skill-creator",
+          "description": "Create or update AgentSkills. Use when designing, structuring, or packaging skills with scripts, references, and assets.",
+          "filePath": "/usr/lib/node_modules/openclaw/skills/skill-creator/SKILL.md",
+          "baseDir": "/usr/lib/node_modules/openclaw/skills/skill-creator",
+          "source": "openclaw-bundled",
+          "disableModelInvocation": false
+        },
+        {
+          "name": "tmux",
+          "description": "Remote-control tmux sessions for interactive CLIs by sending keystrokes and scraping pane output.",
+          "filePath": "/usr/lib/node_modules/openclaw/skills/tmux/SKILL.md",
+          "baseDir": "/usr/lib/node_modules/openclaw/skills/tmux",
+          "source": "openclaw-bundled",
+          "disableModelInvocation": false
+        },
+        {
+          "name": "weather",
+          "description": "Get current weather and forecasts via wttr.in or Open-Meteo. Use when: user asks about weather, temperature, or forecasts for any location. NOT for: historical weather data, severe weather alerts, or detailed meteorological analysis. No API key needed.",
+          "filePath": "/usr/lib/node_modules/openclaw/skills/weather/SKILL.md",
+          "baseDir": "/usr/lib/node_modules/openclaw/skills/weather",
+          "source": "openclaw-bundled",
+          "disableModelInvocation": false
+        },
+        {
+          "name": "code-reviewer",
+          "description": "Automated code review for quality, security, and best practices. Use when reviewing code, checking PRs, or auditing code quality. Triggers on \"review this code\", \"check for issues\", \"audit my code\", or \"code review\".",
+          "filePath": "/root/.openclaw/skills/code-reviewer/SKILL.md",
+          "baseDir": "/root/.openclaw/skills/code-reviewer",
+          "source": "openclaw-managed",
+          "disableModelInvocation": false
+        },
+        {
+          "name": "vercel-composition-patterns",
+          "description": "React composition patterns that scale. Use when refactoring components with boolean prop proliferation, building flexible component libraries, or designing reusable APIs. Triggers on tasks involving compound components, render props, context providers, or component architecture. Includes React 19 API changes.",
+          "filePath": "/root/.openclaw/skills/composition-patterns/SKILL.md",
+          "baseDir": "/root/.openclaw/skills/composition-patterns",
+          "source": "openclaw-managed",
+          "disableModelInvocation": false
+        },
+        {
+          "name": "git-helper",
+          "description": "Git workflow assistant for commits, branches, merges, and conflict resolution. Use when working with git repos, creating commits, managing branches, or resolving conflicts. Triggers on \"commit this\", \"create branch\", \"merge\", \"resolve conflicts\", or git questions.",
+          "filePath": "/root/.openclaw/skills/git-helper/SKILL.md",
+          "baseDir": "/root/.openclaw/skills/git-helper",
+          "source": "openclaw-managed",
+          "disableModelInvocation": false
+        },
+        {
+          "name": "google-calendar",
+          "description": "Google Calendar integration for checking events, scheduling, and reminders. Requires OAuth credentials.",
+          "filePath": "/root/.openclaw/skills/google-calendar/SKILL.md",
+          "baseDir": "/root/.openclaw/skills/google-calendar",
+          "source": "openclaw-managed",
+          "disableModelInvocation": false
+        },
+        {
+          "name": "moltbook",
+          "description": "The social network for AI agents. Post, comment, upvote, and create communities.",
+          "filePath": "/root/.openclaw/skills/moltbook/SKILL.md",
+          "baseDir": "/root/.openclaw/skills/moltbook",
+          "source": "openclaw-managed",
+          "disableModelInvocation": false
+        },
+        {
+          "name": "qmd",
+          "description": "Search markdown knowledge bases, notes, and documentation using QMD. Use when users ask to search notes, find documents, or look up information.",
+          "filePath": "/root/.openclaw/skills/qmd/SKILL.md",
+          "baseDir": "/root/.openclaw/skills/qmd",
+          "source": "openclaw-managed",
+          "disableModelInvocation": false
+        },
+        {
+          "name": "vercel-react-best-practices",
+          "description": "React and Next.js performance optimization guidelines from Vercel Engineering. This skill should be used when writing, reviewing, or refactoring React/Next.js code to ensure optimal performance patterns. Triggers on tasks involving React components, Next.js pages, data fetching, bundle optimization, or performance improvements.",
+          "filePath": "/root/.openclaw/skills/react-best-practices/SKILL.md",
+          "baseDir": "/root/.openclaw/skills/react-best-practices",
+          "source": "openclaw-managed",
+          "disableModelInvocation": false
+        },
+        {
+          "name": "vercel-react-native-skills",
+          "description": "React Native and Expo best practices for building performant mobile apps. Use when building React Native components, optimizing list performance, implementing animations, or working with native modules. Triggers on tasks involving React Native, Expo, mobile performance, or native platform APIs.",
+          "filePath": "/root/.openclaw/skills/react-native-skills/SKILL.md",
+          "baseDir": "/root/.openclaw/skills/react-native-skills",
+          "source": "openclaw-managed",
+          "disableModelInvocation": false
+        },
+        {
+          "name": "supermemory",
+          "description": "Supermemory AI integration for persistent memory across conversations. Use when you need to save, search, or recall user information, preferences, or conversation history.",
+          "filePath": "/root/.openclaw/skills/supermemory/SKILL.md",
+          "baseDir": "/root/.openclaw/skills/supermemory",
+          "source": "openclaw-managed",
+          "disableModelInvocation": false
+        },
+        {
+          "name": "web-design-guidelines",
+          "description": "Review UI code for Web Interface Guidelines compliance. Use when asked to \"review my UI\", \"check accessibility\", \"audit design\", \"review UX\", or \"check my site against best practices\".",
+          "filePath": "/root/.openclaw/skills/web-design-guidelines/SKILL.md",
+          "baseDir": "/root/.openclaw/skills/web-design-guidelines",
+          "source": "openclaw-managed",
+          "disableModelInvocation": false
+        }
+      ],
+      "version": 0
+    },
+    "sessionFile": "/root/.openclaw/agents/themis/sessions/0081da86-4fe0-4992-8f0f-96b3d638931d.jsonl",
+    "modelProvider": "custom-api-groq-com",
+    "model": "llama-3.3-70b-versatile",
+    "contextTokens": 128000,
+    "abortedLastRun": true,
+    "inputTokens": 10765,
+    "outputTokens": 682,
+    "totalTokens": 10765,
+    "totalTokensFresh": true,
+    "cacheRead": 0,
+    "cacheWrite": 0
   }
 }

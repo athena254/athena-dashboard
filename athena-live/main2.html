@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Athena Live - Main2</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%);
+            min-height: 100vh;
+            color: #fff;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        header {
+            text-align: center;
+            padding: 40px 0;
+            border-bottom: 2px solid #e94560;
+            margin-bottom: 40px;
+        }
+
+        h1 {
+            font-size: 3rem;
+            color: #e94560;
+            margin-bottom: 10px;
+        }
+
+        .subtitle {
+            color: #a0a0a0;
+            font-size: 1.2rem;
+        }
+
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            margin-bottom: 40px;
+        }
+
+        .card {
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 15px;
+            padding: 30px;
+            border: 1px solid rgba(233, 69, 96, 0.3);
+            transition: all 0.3s ease;
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+            border-color: #e94560;
+            box-shadow: 0 10px 30px rgba(233, 69, 96, 0.2);
+        }
+
+        .card h2 {
+            color: #e94560;
+            margin-bottom: 15px;
+            font-size: 1.5rem;
+        }
+
+        .card p {
+            color: #c0c0c0;
+            line-height: 1.6;
+        }
+
+        .status {
+            display: inline-block;
+            padding: 5px 15px;
+            border-radius: 20px;
+            font-size: 0.9rem;
+            margin-top: 15px;
+        }
+
+        .status.active {
+            background: rgba(46, 204, 113, 0.2);
+            color: #2ecc71;
+        }
+
+        .status.pending {
+            background: rgba(241, 196, 15, 0.2);
+            color: #f1c40f;
+        }
+
+        footer {
+            text-align: center;
+            padding: 30px 0;
+            border-top: 1px solid rgba(233, 69, 96, 0.3);
+            color: #a0a0a0;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 12px 30px;
+            background: #e94560;
+            color: #fff;
+            border: none;
+            border-radius: 25px;
+            cursor: pointer;
+            text-decoration: none;
+            font-size: 1rem;
+            transition: all 0.3s ease;
+            margin-top: 20px;
+        }
+
+        .btn:hover {
+            background: #ff6b6b;
+            transform: scale(1.05);
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>🦉 Athena Live</h1>
+            <p class="subtitle">Multi-Agent System Dashboard</p>
+        </header>
+
+        <div class="grid">
+            <div class="card">
+                <h2>System Status</h2>
+                <p>All 9 agents operational. Athena OS running smoothly with automated workflows active.</p>
+                <span class="status active">● Online</span>
+            </div>
+
+            <div class="card">
+                <h2>Active Agents</h2>
+                <p>Athena, Sterling, Ishtar, Delver, Squire, Felicity, Prometheus, Cisco, THEMIS</p>
+                <span class="status active">● 9 Agents</span>
+            </div>
+
+            <div class="card">
+                <h2>Latest Build</h2>
+                <p>main2.html deployed successfully. React 19 + Vite 7 architecture.</p>
+                <span class="status active">● Built</span>
+            </div>
+
+            <div class="card">
+                <h2>Auto-Bidding</h2>
+                <p>Sterling monitoring opportunities. Silent mode active - notifications on acceptance/errors only.</p>
+                <span class="status active">● Active</span>
+            </div>
+
+            <div class="card">
+                <h2>Backup Status</h2>
+                <p>Daily backups to GitHub at 00:00 UTC. Athena_OS repository synchronized.</p>
+                <span class="status active">● Scheduled</span>
+            </div>
+
+            <div class="card">
+                <h2>Next Deployment</h2>
+                <p>Ready for production. All systems verified and operational.</p>
+                <span class="status pending">● Pending</span>
+            </div>
+        </div>
+
+        <div style="text-align: center;">
+            <a href="#" class="btn">View Dashboard</a>
+        </div>
+
+        <footer>
+            <p>Built by Ishtar for Athena Live | © 2026</p>
+        </footer>
+    </div>
+
+    <script>
+        // Simple interaction for demo purposes
+        document.querySelectorAll('.card').forEach(card => {
+            card.addEventListener('click', () => {
+                console.log('Card clicked:', card.querySelector('h2').textContent);
+            });
+        });
+    </script>
+</body>
+</html>

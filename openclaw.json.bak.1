@@ -1,14 +1,14 @@
 {
   "meta": {
-    "lastTouchedVersion": "2026.2.15",
-    "lastTouchedAt": "2026-02-20T08:56:41.485Z"
+    "lastTouchedVersion": "2026.2.23",
+    "lastTouchedAt": "2026-02-25T23:50:11.566Z"
   },
   "env": {
     "TAVILY_API_KEY": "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"
   },
   "wizard": {
-    "lastRunAt": "2026-02-20T08:56:41.413Z",
-    "lastRunVersion": "2026.2.15",
+    "lastRunAt": "2026-02-25T23:50:11.520Z",
+    "lastRunVersion": "2026.2.23",
     "lastRunCommand": "doctor",
     "lastRunMode": "local"
   },
@@ -288,9 +288,17 @@
         "google-antigravity/claude-sonnet-4-5": {}
       },
       "workspace": "/root/.openclaw/workspace",
+      "memorySearch": {
+        "experimental": {
+          "sessionMemory": true
+        }
+      },
       "compaction": {
         "mode": "safeguard",
-        "reserveTokensFloor": 8000
+        "reserveTokensFloor": 8000,
+        "memoryFlush": {
+          "enabled": true
+        }
       },
       "maxConcurrent": 4,
       "subagents": {
@@ -322,7 +330,10 @@
             "prometheus",
             "qwen-nvidia",
             "cisco",
-            "ishtar"
+            "ishtar",
+            "chiron",
+            "iris",
+            "mnemosyne"
           ],
           "model": {
             "primary": "GLM5",
@@ -345,6 +356,21 @@
           "every": "30m",
           "target": "last"
         },
+        "subagents": {
+          "allowAgents": [
+            "coder",
+            "finance",
+            "butler",
+            "themis",
+            "prometheus",
+            "qwen-nvidia",
+            "cisco",
+            "ishtar",
+            "chiron",
+            "iris",
+            "mnemosyne"
+          ]
+        },
         "tools": {
           "profile": "full"
         }
@@ -361,6 +387,21 @@
         "heartbeat": {
           "every": "30m",
           "target": "last"
+        },
+        "subagents": {
+          "allowAgents": [
+            "researcher",
+            "finance",
+            "butler",
+            "themis",
+            "prometheus",
+            "qwen-nvidia",
+            "cisco",
+            "ishtar",
+            "chiron",
+            "iris",
+            "mnemosyne"
+          ]
         },
         "tools": {
           "profile": "coding"
@@ -379,6 +420,21 @@
           "every": "30m",
           "target": "last"
         },
+        "subagents": {
+          "allowAgents": [
+            "researcher",
+            "coder",
+            "butler",
+            "themis",
+            "prometheus",
+            "qwen-nvidia",
+            "cisco",
+            "ishtar",
+            "chiron",
+            "iris",
+            "mnemosyne"
+          ]
+        },
         "tools": {
           "profile": "full"
         }
@@ -395,6 +451,21 @@
         "heartbeat": {
           "every": "30m",
           "target": "last"
+        },
+        "subagents": {
+          "allowAgents": [
+            "researcher",
+            "coder",
+            "finance",
+            "themis",
+            "prometheus",
+            "qwen-nvidia",
+            "cisco",
+            "ishtar",
+            "chiron",
+            "iris",
+            "mnemosyne"
+          ]
         },
         "tools": {
           "profile": "minimal"
@@ -414,6 +485,21 @@
           "every": "30m",
           "target": "last"
         },
+        "subagents": {
+          "allowAgents": [
+            "researcher",
+            "coder",
+            "finance",
+            "butler",
+            "prometheus",
+            "qwen-nvidia",
+            "cisco",
+            "ishtar",
+            "chiron",
+            "iris",
+            "mnemosyne"
+          ]
+        },
         "tools": {
           "profile": "full"
         }
@@ -430,6 +516,21 @@
         "heartbeat": {
           "every": "30m",
           "target": "last"
+        },
+        "subagents": {
+          "allowAgents": [
+            "researcher",
+            "coder",
+            "finance",
+            "butler",
+            "themis",
+            "qwen-nvidia",
+            "cisco",
+            "ishtar",
+            "chiron",
+            "iris",
+            "mnemosyne"
+          ]
         },
         "tools": {
           "profile": "full"
@@ -448,6 +549,21 @@
           "every": "30m",
           "target": "last"
         },
+        "subagents": {
+          "allowAgents": [
+            "researcher",
+            "coder",
+            "finance",
+            "butler",
+            "themis",
+            "prometheus",
+            "cisco",
+            "ishtar",
+            "chiron",
+            "iris",
+            "mnemosyne"
+          ]
+        },
         "tools": {
           "profile": "full"
         }
@@ -465,6 +581,21 @@
           "every": "30m",
           "target": "last"
         },
+        "subagents": {
+          "allowAgents": [
+            "researcher",
+            "coder",
+            "finance",
+            "butler",
+            "themis",
+            "prometheus",
+            "qwen-nvidia",
+            "ishtar",
+            "chiron",
+            "iris",
+            "mnemosyne"
+          ]
+        },
         "tools": {
           "profile": "full"
         }
@@ -481,6 +612,21 @@
         "heartbeat": {
           "every": "30m",
           "target": "last"
+        },
+        "subagents": {
+          "allowAgents": [
+            "researcher",
+            "coder",
+            "finance",
+            "butler",
+            "themis",
+            "prometheus",
+            "qwen-nvidia",
+            "cisco",
+            "chiron",
+            "iris",
+            "mnemosyne"
+          ]
         },
         "tools": {
           "profile": "full"
@@ -503,10 +649,13 @@
   },
   "commands": {
     "native": "auto",
-    "nativeSkills": "auto"
+    "nativeSkills": "auto",
+    "restart": true,
+    "ownerDisplay": "raw"
   },
   "channels": {
     "whatsapp": {
+      "enabled": true,
       "dmPolicy": "allowlist",
       "selfChatMode": false,
       "allowFrom": [
@@ -514,20 +663,14 @@
       ],
       "groupPolicy": "allowlist",
       "debounceMs": 0,
-      "mediaMaxMb": 50,
-      "sessionTarget": "main"
+      "mediaMaxMb": 50
     },
     "telegram": {
       "enabled": true,
-      "dmPolicy": "allowlist",
+      "dmPolicy": "pairing",
       "botToken": "8493557802:AAH9CFWeBrIQMiTFWtD8MZk_8M1OOfwWbuI",
-      "allowFrom": [
-        "5981285472"
-      ],
       "groupPolicy": "allowlist",
-      "streamMode": "partial",
-      "sessionTarget": "isolated",
-      "label": "telegram-work"
+      "streaming": "off"
     }
   },
   "gateway": {
@@ -557,9 +700,6 @@
         "enabled": true
       },
       "qwen-portal-auth": {
-        "enabled": true
-      },
-      "google-antigravity-auth": {
         "enabled": true
       }
     }

@@ -48,12 +48,25 @@ yarn.lock
 # Deleted session backups (noise)
 *.deleted.*
 
-# === INCLUDE THESE (even if they look sensitive) ===
-# Note: API keys should be redacted before commit by backup script
-# But configs, sessions, and credentials structure MUST be backed up
+# === EXCLUDE SENSITIVE FILES ===
+# These files contain secrets and must NEVER be committed
 
-# Explicitly include important files
-!openclaw.json
-!credentials/
-!agents/
-!workspace/
+# Credentials and secrets
+openclaw.json
+credentials/
+*.env
+*.env.*
+*.pem
+*.key
+
+# External config files with secrets
+.config/
+.vercel/
+
+# Session data (may contain secrets)
+sessions/
+delivery-queue/
+
+# === INCLUDE THESE ===
+agents/
+workspace/
