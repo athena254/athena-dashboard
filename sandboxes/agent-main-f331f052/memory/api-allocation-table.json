@@ -1,0 +1,145 @@
+{
+  "generated": "2026-03-01T09:32:00Z",
+  "apis": {
+    "modal-direct-glm5": {
+      "provider": "custom-api-us-west-2-modal-direct",
+      "endpoint": "https://api.us-west-2.modal.direct/v1/chat/completions",
+      "model": "zai-org/GLM-5-FP8",
+      "status": "rate_limited",
+      "http_code": 429,
+      "error": "Too many concurrent requests for this model",
+      "limits": "concurrent",
+      "headroom": "0 (rate limited)",
+      "assigned_agents": ["default"],
+      "notes": "Modal GPU cluster busy - retry later"
+    },
+    "nvidia-qwen-397b": {
+      "provider": "custom-integrate-api-nvidia-com",
+      "endpoint": "https://integrate.api.nvidia.com/v1/chat/completions",
+      "model": "qwen/qwen3.5-397b-a17b",
+      "status": "operational",
+      "http_code": 200,
+      "error": null,
+      "limits": "unknown",
+      "headroom": "likely available",
+      "assigned_agents": ["primary reasoning"],
+      "notes": "Connected successfully"
+    },
+    "groq-llama-70b": {
+      "provider": "custom-api-groq-com",
+      "endpoint": "https://api.groq.com/openai/v1/chat/completions",
+      "model": "llama-3.3-70b-versatile",
+      "status": "operational",
+      "http_code": 200,
+      "error": null,
+      "limits": {
+        "requests": "1000/min",
+        "tokens": "12000/min"
+      },
+      "headroom": {
+        "requests": "998/min remaining",
+        "tokens": "11963/min remaining"
+      },
+      "assigned_agents": ["fast fallback"],
+      "notes": "Rate limits reset in ~3 min"
+    },
+    "openrouter": {
+      "provider": "openrouter",
+      "endpoint": "https://openrouter.ai/api/v1/chat/completions",
+      "model": "meta-llama/llama-3.3-8b-instruct:free",
+      "status": "auth_error",
+      "http_code": 401,
+      "error": "User not found",
+      "limits": "unknown",
+      "headroom": "N/A",
+      "assigned_agents": [],
+      "notes": "API key invalid - needs re-authentication"
+    },
+    "qwen-portal": {
+      "provider": "qwen-portal",
+      "endpoint": "https://portal.qwen.ai/v1/chat/completions",
+      "model": "coder-model",
+      "status": "auth_error",
+      "http_code": 401,
+      "error": "invalid access token or token expired",
+      "limits": "OAuth",
+      "headroom": "N/A",
+      "assigned_agents": [],
+      "notes": "OAuth token expired - needs re-auth"
+    },
+    "gemini": {
+      "provider": "google",
+      "endpoint": "https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash-lite:generateContent",
+      "model": "gemini-2.5-flash-lite",
+      "status": "operational",
+      "http_code": 200,
+      "error": null,
+      "limits": "quota-based",
+      "headroom": "quota available",
+      "assigned_agents": ["fast tasks"],
+      "notes": "Working - check quota in Google Cloud Console"
+    },
+    "minimax": {
+      "provider": "minimax-portal",
+      "endpoint": "https://api.minimax.io/anthropic/v1/messages",
+      "model": "MiniMax-M2.1",
+      "status": "auth_error",
+      "http_code": 401,
+      "error": "Please carry the API secret key",
+      "limits": "OAuth/API key",
+      "headroom": "N/A",
+      "assigned_agents": [],
+      "notes": "Needs valid API key - current placeholder fails"
+    }
+  },
+  "integrations": {
+    "beelancer": {
+      "status": "blocked",
+      "http_code": "000",
+      "error": "Connection failed",
+      "notes": "HTTP 405 issue confirmed - API bidding disabled by Beelancer. Browser automation or manual bidding required."
+    },
+    "github": {
+      "status": "auth_error",
+      "error": "Token invalid",
+      "notes": "gh auth shows token invalid for DisMuriuki - run gh auth login to fix"
+    },
+    "telegram": {
+      "bots": {
+        "Athena": {
+          "token": "valid",
+          "http_code": 200,
+          "bot_name": "@hftvffybgyugb_bot"
+        },
+        "Prometheus": {
+          "token": "invalid",
+          "http_code": 401,
+          "error": "Unauthorized"
+        },
+        "THEMIS": {
+          "token": "invalid",
+          "http_code": 401,
+          "error": "Unauthorized"
+        }
+      }
+    }
+  },
+  "summary": {
+    "operational_apis": 3,
+    "auth_errors": 3,
+    "rate_limited": 1,
+    "critical_issues": [
+      "OpenRouter key invalid",
+      "Qwen Portal OAuth expired", 
+      "MiniMax API key missing",
+      "GitHub auth token invalid",
+      "Prometheus Telegram bot invalid",
+      "THEMIS Telegram bot invalid"
+    ],
+    "working_apis": [
+      "NVIDIA Qwen 397B",
+      "Groq Llama 70B",
+      "Gemini 2.5 Flash Lite"
+    ]
+  }
+}

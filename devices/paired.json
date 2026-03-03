@@ -13,7 +13,8 @@
       "operator.admin",
       "operator.approvals",
       "operator.pairing",
-      "operator.read"
+      "operator.read",
+      "operator.write"
     ],
     "approvedScopes": [
       "operator.admin",
@@ -71,5 +72,41 @@
     },
     "createdAtMs": 1771948077942,
     "approvedAtMs": 1771948077942
+  },
+  "0785d8f61c585477a7308e0a9252dfee987f03e337de5cec552f04e8847cf06e": {
+    "deviceId": "0785d8f61c585477a7308e0a9252dfee987f03e337de5cec552f04e8847cf06e",
+    "publicKey": "av3hLr1lf4TXzqYjg-1lJ_nv7ScRy0JH-Jnhl1cxUEI",
+    "platform": "Win32",
+    "clientId": "openclaw-control-ui",
+    "clientMode": "webchat",
+    "role": "operator",
+    "roles": [
+      "operator"
+    ],
+    "scopes": [
+      "operator.admin",
+      "operator.approvals",
+      "operator.pairing"
+    ],
+    "approvedScopes": [
+      "operator.admin",
+      "operator.approvals",
+      "operator.pairing"
+    ],
+    "tokens": {
+      "operator": {
+        "token": "5ljOdis0mtfyn5_Nm2f_HykIc3Oa_2jDi2Nrx0fmthE",
+        "role": "operator",
+        "scopes": [
+          "operator.admin",
+          "operator.approvals",
+          "operator.pairing"
+        ],
+        "createdAtMs": 1772384208274,
+        "lastUsedAtMs": 1772529996422
+      }
+    },
+    "createdAtMs": 1772384208274,
+    "approvedAtMs": 1772384208274
   }
 }

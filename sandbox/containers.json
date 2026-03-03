@@ -1,0 +1,20 @@
+{
+  "entries": [
+    {
+      "containerName": "openclaw-sbx-agent-ishtar-a4b5d958",
+      "sessionKey": "agent:ishtar",
+      "createdAtMs": 1772270053189,
+      "lastUsedAtMs": 1772529682645,
+      "image": "openclaw-sandbox:bookworm-slim",
+      "configHash": "9417c4684848ee3c1875b9399cc6c2256eca6f1e88c297faeb3339e837ed333b"
+    },
+    {
+      "containerName": "openclaw-sbx-agent-main-f331f052",
+      "sessionKey": "agent:main",
+      "createdAtMs": 1772269545267,
+      "lastUsedAtMs": 1772530406391,
+      "image": "openclaw-sandbox:bookworm-slim",
+      "configHash": "5c558f4c1d07c9030544cd02fc054f4ca3055976b66cc7f7f7629a50030bad2a"
+    }
+  ]
+}

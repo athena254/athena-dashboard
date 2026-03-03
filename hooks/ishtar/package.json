@@ -1,0 +1,27 @@
+{
+  "name": "@athena/ishtar-hooks",
+  "version": "1.0.0",
+  "description": "Ishtar companion hooks",
+  "openclaw": {
+    "hooks": [
+      {
+        "id": "ishtar-session-start",
+        "name": "Ishtar Session Start",
+        "events": ["session:start"],
+        "agentId": "ishtar"
+      },
+      {
+        "id": "ishtar-task-complete", 
+        "name": "Ishtar Task Complete",
+        "events": ["task:complete"],
+        "agentId": "ishtar"
+      },
+      {
+        "id": "ishtar-bootstrap",
+        "name": "Ishtar Bootstrap",
+        "events": ["agent:bootstrap"],
+        "agentId": "ishtar"
+      }
+    ]
+  }
+}

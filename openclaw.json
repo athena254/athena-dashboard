@@ -1,16 +1,19 @@
 {
   "meta": {
-    "lastTouchedVersion": "2026.2.23",
-    "lastTouchedAt": "2026-02-26T00:02:00.827Z"
+    "lastTouchedVersion": "2026.2.26",
+    "lastTouchedAt": "2026-03-02T05:00:26.366Z"
   },
   "env": {
     "TAVILY_API_KEY": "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"
   },
   "wizard": {
-    "lastRunAt": "2026-02-26T00:02:00.774Z",
-    "lastRunVersion": "2026.2.23",
-    "lastRunCommand": "configure",
+    "lastRunAt": "2026-02-26T17:23:33.700Z",
+    "lastRunVersion": "2026.2.25",
+    "lastRunCommand": "doctor",
     "lastRunMode": "local"
+  },
+  "update": {
+    "channel": "stable"
   },
   "auth": {
     "profiles": {
@@ -437,6 +440,9 @@
       "maxConcurrent": 4,
       "subagents": {
         "maxConcurrent": 8
+      },
+      "sandbox": {
+        "mode": "all"
       }
     },
     "list": [
@@ -445,7 +451,7 @@
         "default": true,
         "name": "Athena",
         "model": {
-          "primary": "GLM5",
+          "primary": "minimax-portal/MiniMax-M2.5",
           "fallbacks": [
             "gemini"
           ]
@@ -468,7 +474,8 @@
             "chiron",
             "iris",
             "mnemosyne",
-            "shannon"
+            "shannon",
+            "katie"
           ],
           "model": {
             "primary": "GLM5",
@@ -673,7 +680,7 @@
       },
       {
         "id": "qwen-nvidia",
-        "name": "Qwen NVIDIA",
+        "name": "Nexus",
         "model": {
           "primary": "custom-integrate-api-nvidia-com/qwen/qwen3.5-397b-a17b",
           "fallbacks": [
@@ -736,8 +743,37 @@
         }
       },
       {
+        "id": "katie",
+        "name": "Katie",
+        "workspace": "/root/.openclaw/workspace/skills/katie",
+        "model": {
+          "primary": "openai-codex/gpt-5.2-codex",
+          "fallbacks": [
+            "GLM5",
+            "qwen_nvidia"
+          ]
+        },
+        "heartbeat": {
+          "every": "30m",
+          "target": "last"
+        },
+        "subagents": {
+          "allowAgents": [
+            "researcher",
+            "coder",
+            "cisco",
+            "prometheus",
+            "ishtar"
+          ]
+        },
+        "tools": {
+          "profile": "full"
+        }
+      },
+      {
         "id": "ishtar",
         "name": "Ishtar",
+        "workspace": "/root/.openclaw/workspace-ishtar-whatsapp",
         "model": {
           "primary": "openai-codex/gpt-5.2-codex",
           "fallbacks": [
@@ -761,6 +797,41 @@
             "cisco",
             "chiron",
             "iris",
+            "mnemosyne",
+            "shannon"
+          ]
+        },
+        "tools": {
+          "profile": "full"
+        }
+      },
+      {
+        "id": "shannon",
+        "name": "Shannon",
+        "model": {
+          "primary": "openai-codex/gpt-5.2-codex",
+          "fallbacks": [
+            "GLM5",
+            "qwen_nvidia"
+          ]
+        },
+        "heartbeat": {
+          "every": "30m",
+          "target": "last"
+        },
+        "subagents": {
+          "allowAgents": [
+            "researcher",
+            "coder",
+            "finance",
+            "butler",
+            "themis",
+            "prometheus",
+            "qwen-nvidia",
+            "cisco",
+            "ishtar",
+            "chiron",
+            "iris",
             "mnemosyne"
           ]
         },
@@ -778,8 +849,20 @@
       "fetch": {
         "enabled": true
       }
+    },
+    "exec": {
+      "host": "gateway",
+      "security": "full"
     }
   },
+  "bindings": [
+    {
+      "agentId": "ishtar",
+      "match": {
+        "channel": "whatsapp"
+      }
+    }
+  ],
   "messages": {
     "ackReactionScope": "group-mentions"
   },
@@ -815,7 +898,10 @@
     "bind": "loopback",
     "auth": {
       "mode": "token",
-      "token": "28382115aa4b15f80c3c8757519b3515749e6e8a"
+      "token": "25f10da39836f8919da36f35bff7385d"
+    },
+    "remote": {
+      "token": "25f10da39836f8919da36f35bff7385d"
     },
     "tailscale": {
       "mode": "off",

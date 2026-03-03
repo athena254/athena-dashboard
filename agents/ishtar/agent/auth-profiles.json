@@ -79,8 +79,9 @@
       "cooldownUntil": 1771619449268
     },
     "openai-codex:default": {
-      "lastUsed": 1772055023471,
-      "errorCount": 0
+      "lastUsed": 1772529686507,
+      "errorCount": 0,
+      "lastFailureAt": 1772467210874
     },
     "minimax-portal:default": {
       "lastUsed": 1771971716620,

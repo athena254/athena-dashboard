@@ -1,0 +1,85 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  
+  body {
+    @apply bg-background text-text-primary font-sans antialiased;
+  }
+
+  ::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+  }
+
+  ::-webkit-scrollbar-track {
+    @apply bg-surface;
+  }
+
+  ::-webkit-scrollbar-thumb {
+    @apply bg-border rounded-full;
+  }
+
+  ::-webkit-scrollbar-thumb:hover {
+    @apply bg-text-muted;
+  }
+}
+
+@layer components {
+  .prose {
+    @apply text-text-secondary;
+  }
+  
+  .prose h1, .prose h2, .prose h3, .prose h4 {
+    @apply text-text-primary font-semibold;
+  }
+  
+  .prose a {
+    @apply text-violet hover:underline;
+  }
+  
+  .prose code {
+    @apply bg-surface-elevated px-1.5 py-0.5 rounded text-mono text-sm;
+  }
+  
+  .prose pre {
+    @apply bg-surface-elevated p-4 rounded-lg overflow-x-auto;
+  }
+  
+  .prose ul, .prose ol {
+    @apply pl-6 space-y-1;
+  }
+  
+  .prose li::marker {
+    @apply text-text-muted;
+  }
+}
+
+@layer utilities {
+  .text-gradient {
+    @apply bg-clip-text text-transparent bg-gradient-to-r from-violet to-cyan;
+  }
+
+  .glass {
+    @apply bg-surface/50 backdrop-blur-md border border-border/50;
+  }
+
+  .glow-border {
+    @apply relative;
+  }
+
+  .glow-border::before {
+    content: '';
+    @apply absolute inset-0 rounded-xl bg-gradient-to-r from-violet/20 to-cyan/20 opacity-0 transition-opacity duration-300;
+  }
+
+  .glow-border:hover::before {
+    @apply opacity-100;
+  }
+}

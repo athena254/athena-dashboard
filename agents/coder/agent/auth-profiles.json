@@ -9,9 +9,9 @@
     "qwen-portal:default": {
       "type": "oauth",
       "provider": "qwen-portal",
-      "access": "XWvfqG-Z-nzDgcBG0pVjPb2_GutS7LqDAhxP7KwyDJtY5eyILuouxBUOJgrKhVs8dLhPNGZmDePzK6pKbsHecQ",
-      "refresh": "JvMUBHaI5XRhsTr_G5a0KsGs8NzHg-sDlLpVCxt9z9cCIpnf8SOv9kCEAptPZd8CGz3rxEAZsehU_vRY0-LGTA",
-      "expires": 1772029291681
+      "access": "FEKBxCNdLouzqOriwHahkep2Lb6pJjM0Z_yuqGmpiYnGjnJgI4czpdGStO2emD8CPmSPrdjk1i3pXofKnU9xZA",
+      "refresh": "8ViDh1esWwt1zzSSj4kioxPLGk6aOPWJ9YJWxLVwi8uhbVOGuJvuN9rs3fviywKxJdBZLvtx8s8fntf-8IK-gg",
+      "expires": 1772155125765
     },
     "google-antigravity:athenabot254@gmail.com": {
       "type": "oauth",
@@ -35,7 +35,7 @@
       "provider": "minimax-portal",
       "access": "sk-cp-gYiefYRuM7EUhKH6_vPX7qnXsBl-eP1pYM4hQ_MilwB4foZNMEukgqrIiLaUGuufjtb1_STFOVeREOycdNg-W_wg9ehE9_y1Brm1QAIAKH_-Kz_cP0rEihQ",
       "refresh": "w8Halxnm-f5kn9GTBwgosRHrI2NNaCg8FhoM0ZUwwOk=",
-      "expires": 1803504298774
+      "expires": 1803599463249
     },
     "github-copilot:github": {
       "type": "token",
@@ -61,9 +61,13 @@
       "lastUsed": 1771302051687
     },
     "qwen-portal:default": {
-      "lastUsed": 1772011233989,
-      "errorCount": 0,
-      "lastFailureAt": 1771900587575
+      "lastUsed": 1772133930603,
+      "errorCount": 2,
+      "lastFailureAt": 1772135407260,
+      "failureCounts": {
+        "rate_limit": 2
+      },
+      "cooldownUntil": 1772135707260
     },
     "google-antigravity:athenabot254@gmail.com": {
       "errorCount": 0,
@@ -74,7 +78,7 @@
       "errorCount": 0
     },
     "minimax-portal:default": {
-      "lastUsed": 1771973843221,
+      "lastUsed": 1772377159299,
       "errorCount": 0
     }
   }

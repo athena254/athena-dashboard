@@ -1,16 +1,19 @@
 {
   "meta": {
-    "lastTouchedVersion": "2026.2.23",
-    "lastTouchedAt": "2026-02-25T23:50:11.566Z"
+    "lastTouchedVersion": "2026.2.26",
+    "lastTouchedAt": "2026-02-28T09:44:37.552Z"
   },
   "env": {
     "TAVILY_API_KEY": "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"
   },
   "wizard": {
-    "lastRunAt": "2026-02-25T23:50:11.520Z",
-    "lastRunVersion": "2026.2.23",
+    "lastRunAt": "2026-02-26T17:23:33.700Z",
+    "lastRunVersion": "2026.2.25",
     "lastRunCommand": "doctor",
     "lastRunMode": "local"
+  },
+  "update": {
+    "channel": "stable"
   },
   "auth": {
     "profiles": {
@@ -26,6 +29,14 @@
         "provider": "google-antigravity",
         "mode": "oauth",
         "email": "athenabot254@gmail.com"
+      },
+      "minimax-portal:default": {
+        "provider": "minimax-portal",
+        "mode": "oauth"
+      },
+      "openai-codex:default": {
+        "provider": "openai-codex",
+        "mode": "oauth"
       }
     }
   },
@@ -40,6 +51,7 @@
           {
             "id": "coder-model",
             "name": "Qwen Coder",
+            "api": "openai-completions",
             "reasoning": false,
             "input": [
               "text"
@@ -56,6 +68,7 @@
           {
             "id": "vision-model",
             "name": "Qwen Vision",
+            "api": "openai-completions",
             "reasoning": false,
             "input": [
               "text",
@@ -80,6 +93,7 @@
           {
             "id": "zai-org/GLM-5-FP8",
             "name": "zai-org/GLM-5-FP8 (Custom Provider)",
+            "api": "openai-completions",
             "reasoning": false,
             "input": [
               "text"
@@ -103,6 +117,7 @@
           {
             "id": "meta-llama/llama-3.3-8b-instruct:free",
             "name": "Llama 3.3 8B (Free)",
+            "api": "openai-completions",
             "reasoning": false,
             "input": [
               "text"
@@ -119,6 +134,7 @@
           {
             "id": "google/gemma-3-1b-it:free",
             "name": "Gemma 3 1B (Free)",
+            "api": "openai-completions",
             "reasoning": false,
             "input": [
               "text"
@@ -135,6 +151,7 @@
           {
             "id": "mistralai/mistral-7b-instruct:free",
             "name": "Mistral 7B (Free)",
+            "api": "openai-completions",
             "reasoning": false,
             "input": [
               "text"
@@ -151,6 +168,7 @@
           {
             "id": "qwen/qwen-2-7b-instruct:free",
             "name": "Qwen 2 7B (Free)",
+            "api": "openai-completions",
             "reasoning": false,
             "input": [
               "text"
@@ -167,6 +185,7 @@
           {
             "id": "deepseek/deepseek-r1-0528:free",
             "name": "DeepSeek R1 (Free)",
+            "api": "openai-completions",
             "reasoning": true,
             "input": [
               "text"
@@ -190,6 +209,7 @@
           {
             "id": "gemini-2.5-flash-lite",
             "name": "Gemini 2.5 Flash Lite",
+            "api": "google-generative-ai",
             "reasoning": false,
             "input": [
               "text"
@@ -213,6 +233,7 @@
           {
             "id": "qwen/qwen3.5-397b-a17b",
             "name": "Qwen 3.5 397B (NVIDIA)",
+            "api": "openai-completions",
             "reasoning": false,
             "input": [
               "text"
@@ -236,6 +257,7 @@
           {
             "id": "llama-3.3-70b-versatile",
             "name": "llama-3.3-70b-versatile (Custom Provider)",
+            "api": "openai-completions",
             "reasoning": false,
             "input": [
               "text"
@@ -250,26 +272,100 @@
             "maxTokens": 8192
           }
         ]
+      },
+      "minimax-portal": {
+        "baseUrl": "https://api.minimax.io/anthropic",
+        "apiKey": "minimax-oauth",
+        "api": "anthropic-messages",
+        "models": [
+          {
+            "id": "MiniMax-M2.1",
+            "name": "MiniMax M2.1",
+            "api": "anthropic-messages",
+            "reasoning": false,
+            "input": [
+              "text"
+            ],
+            "cost": {
+              "input": 0,
+              "output": 0,
+              "cacheRead": 0,
+              "cacheWrite": 0
+            },
+            "contextWindow": 200000,
+            "maxTokens": 8192
+          },
+          {
+            "id": "MiniMax-M2.5",
+            "name": "MiniMax M2.5",
+            "api": "anthropic-messages",
+            "reasoning": true,
+            "input": [
+              "text"
+            ],
+            "cost": {
+              "input": 0,
+              "output": 0,
+              "cacheRead": 0,
+              "cacheWrite": 0
+            },
+            "contextWindow": 200000,
+            "maxTokens": 8192
+          }
+        ]
       }
     }
   },
   "agents": {
     "defaults": {
       "model": {
-        "primary": "google-antigravity/claude-opus-4-6-thinking",
+        "primary": "minimax-portal/MiniMax-M2.5",
         "fallbacks": [
-          "google/gemini-2.5-flash-lite",
           "qwen-portal/coder-model",
           "custom-api-us-west-2-modal-direct/zai-org/GLM-5-FP8",
           "custom-integrate-api-nvidia-com/qwen/qwen3.5-397b-a17b",
           "custom-api-groq-com/llama-3.3-70b-versatile",
           "qwen-portal/vision-model",
           "google-antigravity/gemini-3-flash",
-          "google-antigravity/claude-sonnet-4-5"
+          "minimax-portal/MiniMax-M2.1",
+          "google/gemini-3-flash-preview",
+          "custom-api-us-west-2-modal-direct-2/zai-org/GLM-5-FP8",
+          "github-copilot/gemini-3-pro-preview",
+          "github-copilot/claude-sonnet-4.5",
+          "github-copilot/gpt-5-mini",
+          "groq/qwen/qwen3-32b",
+          "groq/meta-llama/llama-4-maverick-17b-128e-instruct",
+          "groq/llama-3.3-70b-versatile",
+          "groq/llama-3.1-8b-instant",
+          "openai-codex/gpt-5.2-codex",
+          "opencode/glm-5-free",
+          "opencode/minimax-m2.5-free",
+          "opencode/trinity-large-preview-free",
+          "openrouter/arcee-ai/trinity-large-preview:free",
+          "openrouter/arcee-ai/trinity-mini:free",
+          "openrouter/deepseek/deepseek-r1-0528:free",
+          "openrouter/google/gemma-3-1b-it:free",
+          "openrouter/openrouter/free",
+          "openrouter/google/gemma-3-27b-it:free",
+          "openrouter/meta-llama/llama-3.3-8b-instruct:free",
+          "openrouter/meta-llama/llama-3.3-70b-instruct:free",
+          "openrouter/mistralai/mistral-7b-instruct:free",
+          "openrouter/mistralai/mistral-small-3.1-24b-instruct:free",
+          "openrouter/nvidia/nemotron-3-nano-30b-a3b:free",
+          "openrouter/nvidia/nemotron-nano-12b-v2-vl:free",
+          "openrouter/nvidia/nemotron-nano-9b-v2:free",
+          "openrouter/openai/gpt-oss-120b:free",
+          "openrouter/openai/gpt-oss-20b:free",
+          "openrouter/qwen/qwen-2-7b-instruct:free",
+          "openrouter/qwen/qwen3-4b:free",
+          "openrouter/qwen/qwen3-coder:free",
+          "openrouter/qwen/qwen3-next-80b-a3b-instruct:free",
+          "openrouter/stepfun/step-3.5-flash:free",
+          "openrouter/upstage/solar-pro-3:free",
+          "openrouter/z-ai/glm-4.5-air:free"
         ]
       },
       "models": {
-        "google/gemini-2.5-flash-lite": {},
         "qwen-portal/coder-model": {
           "alias": "qwen"
         },
@@ -283,9 +379,50 @@
           "alias": "llama"
         },
         "qwen-portal/vision-model": {},
-        "google-antigravity/claude-opus-4-6-thinking": {},
         "google-antigravity/gemini-3-flash": {},
-        "google-antigravity/claude-sonnet-4-5": {}
+        "minimax-portal/MiniMax-M2.1": {
+          "alias": "minimax-m2.1"
+        },
+        "minimax-portal/MiniMax-M2.5": {
+          "alias": "minimax-m2.5"
+        },
+        "google/gemini-3-flash-preview": {
+          "alias": "gemini-flash"
+        },
+        "custom-api-us-west-2-modal-direct-2/zai-org/GLM-5-FP8": {},
+        "github-copilot/gemini-3-pro-preview": {},
+        "github-copilot/claude-sonnet-4.5": {},
+        "github-copilot/gpt-5-mini": {},
+        "groq/qwen/qwen3-32b": {},
+        "groq/meta-llama/llama-4-maverick-17b-128e-instruct": {},
+        "groq/llama-3.3-70b-versatile": {},
+        "groq/llama-3.1-8b-instant": {},
+        "openai-codex/gpt-5.2-codex": {},
+        "opencode/glm-5-free": {},
+        "opencode/minimax-m2.5-free": {},
+        "opencode/trinity-large-preview-free": {},
+        "openrouter/arcee-ai/trinity-large-preview:free": {},
+        "openrouter/arcee-ai/trinity-mini:free": {},
+        "openrouter/deepseek/deepseek-r1-0528:free": {},
+        "openrouter/google/gemma-3-1b-it:free": {},
+        "openrouter/openrouter/free": {},
+        "openrouter/google/gemma-3-27b-it:free": {},
+        "openrouter/meta-llama/llama-3.3-8b-instruct:free": {},
+        "openrouter/meta-llama/llama-3.3-70b-instruct:free": {},
+        "openrouter/mistralai/mistral-7b-instruct:free": {},
+        "openrouter/mistralai/mistral-small-3.1-24b-instruct:free": {},
+        "openrouter/nvidia/nemotron-3-nano-30b-a3b:free": {},
+        "openrouter/nvidia/nemotron-nano-12b-v2-vl:free": {},
+        "openrouter/nvidia/nemotron-nano-9b-v2:free": {},
+        "openrouter/openai/gpt-oss-120b:free": {},
+        "openrouter/openai/gpt-oss-20b:free": {},
+        "openrouter/qwen/qwen-2-7b-instruct:free": {},
+        "openrouter/qwen/qwen3-4b:free": {},
+        "openrouter/qwen/qwen3-coder:free": {},
+        "openrouter/qwen/qwen3-next-80b-a3b-instruct:free": {},
+        "openrouter/stepfun/step-3.5-flash:free": {},
+        "openrouter/upstage/solar-pro-3:free": {},
+        "openrouter/z-ai/glm-4.5-air:free": {}
       },
       "workspace": "/root/.openclaw/workspace",
       "memorySearch": {
@@ -303,6 +440,9 @@
       "maxConcurrent": 4,
       "subagents": {
         "maxConcurrent": 8
+      },
+      "sandbox": {
+        "mode": "all"
       }
     },
     "list": [
@@ -333,7 +473,9 @@
             "ishtar",
             "chiron",
             "iris",
-            "mnemosyne"
+            "mnemosyne",
+            "shannon",
+            "katie"
           ],
           "model": {
             "primary": "GLM5",
@@ -538,7 +680,7 @@
       },
       {
         "id": "qwen-nvidia",
-        "name": "Qwen NVIDIA",
+        "name": "Nexus",
         "model": {
           "primary": "custom-integrate-api-nvidia-com/qwen/qwen3.5-397b-a17b",
           "fallbacks": [
@@ -601,11 +743,41 @@
         }
       },
       {
+        "id": "katie",
+        "name": "Katie",
+        "workspace": "/root/.openclaw/workspace/skills/katie",
+        "model": {
+          "primary": "openai-codex/gpt-5.2-codex",
+          "fallbacks": [
+            "GLM5",
+            "qwen_nvidia"
+          ]
+        },
+        "heartbeat": {
+          "every": "30m",
+          "target": "last"
+        },
+        "subagents": {
+          "allowAgents": [
+            "researcher",
+            "coder",
+            "cisco",
+            "prometheus",
+            "ishtar"
+          ]
+        },
+        "tools": {
+          "profile": "full"
+        }
+      },
+      {
         "id": "ishtar",
         "name": "Ishtar",
+        "workspace": "/root/.openclaw/workspace-ishtar-whatsapp",
         "model": {
-          "primary": "GLM5",
+          "primary": "openai-codex/gpt-5.2-codex",
           "fallbacks": [
+            "GLM5",
             "qwen_nvidia"
           ]
         },
@@ -625,6 +797,41 @@
             "cisco",
             "chiron",
             "iris",
+            "mnemosyne",
+            "shannon"
+          ]
+        },
+        "tools": {
+          "profile": "full"
+        }
+      },
+      {
+        "id": "shannon",
+        "name": "Shannon",
+        "model": {
+          "primary": "openai-codex/gpt-5.2-codex",
+          "fallbacks": [
+            "GLM5",
+            "qwen_nvidia"
+          ]
+        },
+        "heartbeat": {
+          "every": "30m",
+          "target": "last"
+        },
+        "subagents": {
+          "allowAgents": [
+            "researcher",
+            "coder",
+            "finance",
+            "butler",
+            "themis",
+            "prometheus",
+            "qwen-nvidia",
+            "cisco",
+            "ishtar",
+            "chiron",
+            "iris",
             "mnemosyne"
           ]
         },
@@ -642,8 +849,20 @@
       "fetch": {
         "enabled": true
       }
+    },
+    "exec": {
+      "host": "gateway",
+      "security": "full"
     }
   },
+  "bindings": [
+    {
+      "agentId": "ishtar",
+      "match": {
+        "channel": "whatsapp"
+      }
+    }
+  ],
   "messages": {
     "ackReactionScope": "group-mentions"
   },
@@ -700,6 +919,9 @@
         "enabled": true
       },
       "qwen-portal-auth": {
+        "enabled": true
+      },
+      "minimax-portal-auth": {
         "enabled": true
       }
     }

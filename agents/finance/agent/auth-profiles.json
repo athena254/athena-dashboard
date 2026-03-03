@@ -35,7 +35,7 @@
       "provider": "minimax-portal",
       "access": "sk-cp-gYiefYRuM7EUhKH6_vPX7qnXsBl-eP1pYM4hQ_MilwB4foZNMEukgqrIiLaUGuufjtb1_STFOVeREOycdNg-W_wg9ehE9_y1Brm1QAIAKH_-Kz_cP0rEihQ",
       "refresh": "w8Halxnm-f5kn9GTBwgosRHrI2NNaCg8FhoM0ZUwwOk=",
-      "expires": 1803504298774
+      "expires": 1803599463249
     },
     "github-copilot:github": {
       "type": "token",
@@ -56,37 +56,25 @@
   },
   "usageStats": {
     "google:default": {
-      "errorCount": 1,
+      "errorCount": 0,
       "lastFailureAt": 1771872563109,
-      "lastUsed": 1771420534678,
-      "failureCounts": {
-        "rate_limit": 1
-      },
-      "cooldownUntil": 1771872623109
+      "lastUsed": 1771420534678
     },
     "qwen-portal:default": {
       "lastUsed": 1771362986822,
-      "errorCount": 5,
-      "lastFailureAt": 1771420739551,
-      "failureCounts": {
-        "rate_limit": 5
-      },
-      "cooldownUntil": 1771424339551
+      "errorCount": 0,
+      "lastFailureAt": 1771420739551
     },
     "google-antigravity:athenabot254@gmail.com": {
-      "errorCount": 1,
-      "failureCounts": {
-        "auth": 1
-      },
-      "lastFailureAt": 1771578652905,
-      "cooldownUntil": 1771578712905
+      "errorCount": 0,
+      "lastFailureAt": 1771578652905
     },
     "openai-codex:default": {
       "lastUsed": 1771859511086,
       "errorCount": 0
     },
     "minimax-portal:default": {
-      "lastUsed": 1772060742459,
+      "lastUsed": 1772340525193,
       "errorCount": 0
     }
   }

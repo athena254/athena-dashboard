@@ -9,9 +9,9 @@
     "qwen-portal:default": {
       "type": "oauth",
       "provider": "qwen-portal",
-      "access": "ohQo7oDuZM9NT2MbVmsPkrQWgreT8WVrLLRuQHqSKYcwf3D24t_jX6PIL2sP3PsS4ECvShR7hdZr7uhdUDSZng",
-      "refresh": "IYQzf44bdJNh-UqC8oHXT-l5AmZ0lP5WfTwrO-PRbiwEloqP0kLbgfcYJU9LetYLFGz9yOAqQJ1napKcvT0jMg",
-      "expires": 1771642235180
+      "access": "6Rm9LHQBujQxe9Q7stuFLKfdJeXUJDXIASVNIkLMXYJhQXuaK-hvnOB-KmkLz0WinVsv2SqyPzk0CKog307hYQ",
+      "refresh": "r9nL1mG2VDvEq2hGCI1uetYEfB4Lk3bZ7iA5VTWgPmqjYNOpb-uzC-Tx0sw4p6AFw2yGfkY-rtKUBJ5GQJA1fA",
+      "expires": 1771993427137
     },
     "google-antigravity:athenabot254@gmail.com": {
       "type": "oauth",
