@@ -70,3 +70,4 @@ delivery-queue/
 # === INCLUDE THESE ===
 agents/
 workspace/
+memory/*.sqlite
