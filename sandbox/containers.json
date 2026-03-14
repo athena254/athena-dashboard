@@ -1,18 +1,98 @@
 {
   "entries": [
     {
+      "containerName": "openclaw-sbx-agent-butler-e863b37b",
+      "sessionKey": "agent:butler",
+      "createdAtMs": 1773423161735,
+      "lastUsedAtMs": 1773466394099,
+      "image": "openclaw-sandbox:bookworm-slim",
+      "configHash": "5a2cc807c906742ce44929c128ad857492a323b429e85971539b0f8375f6c441"
+    },
+    {
+      "containerName": "openclaw-sbx-agent-katie-00e70881",
+      "sessionKey": "agent:katie",
+      "createdAtMs": 1773466644789,
+      "lastUsedAtMs": 1773466657344,
+      "image": "openclaw-sandbox:bookworm-slim",
+      "configHash": "79bfc50bd9b3c4fe87d05f2aa60e78ca4ffdafe8c8bdc14686eeb104d730e894"
+    },
+    {
       "containerName": "openclaw-sbx-agent-ishtar-a4b5d958",
       "sessionKey": "agent:ishtar",
-      "createdAtMs": 1772270053189,
-      "lastUsedAtMs": 1772529682645,
+      "createdAtMs": 1773382392206,
+      "lastUsedAtMs": 1773466708431,
       "image": "openclaw-sandbox:bookworm-slim",
       "configHash": "9417c4684848ee3c1875b9399cc6c2256eca6f1e88c297faeb3339e837ed333b"
     },
     {
+      "containerName": "openclaw-sbx-agent-shannon-491ac89c",
+      "sessionKey": "agent:shannon",
+      "createdAtMs": 1773423682768,
+      "lastUsedAtMs": 1773466770298,
+      "image": "openclaw-sandbox:bookworm-slim",
+      "configHash": "86f4840f2d17946d02c2216365d6eada2cbd55a8c654c0ffa94138ec1757cd65"
+    },
+    {
+      "containerName": "openclaw-sbx-agent-cisco-6cfd6df6",
+      "sessionKey": "agent:cisco",
+      "createdAtMs": 1773209900294,
+      "lastUsedAtMs": 1773481226059,
+      "image": "openclaw-sandbox:bookworm-slim",
+      "configHash": "e1b56158409bd03a08e481a13fe03d4fc3ec5aa0efe0ab350223ed5ecb0a4d66"
+    },
+    {
+      "containerName": "openclaw-sbx-agent-researcher-d2f02e1f",
+      "sessionKey": "agent:researcher",
+      "createdAtMs": 1773209091025,
+      "lastUsedAtMs": 1773482298347,
+      "image": "openclaw-sandbox:bookworm-slim",
+      "configHash": "8eb0aafc91a83442a74a63e8e58ff63c0afdeba025a54064bfd1fdf6536e2114"
+    },
+    {
+      "containerName": "openclaw-sbx-agent-coder-ff01e048",
+      "sessionKey": "agent:coder",
+      "createdAtMs": 1773412832062,
+      "lastUsedAtMs": 1773482414616,
+      "image": "openclaw-sandbox:bookworm-slim",
+      "configHash": "19313b00ca36278f19c2f7f6e2f34896ebee26767f93e26b6a4708e54e652ffd"
+    },
+    {
+      "containerName": "openclaw-sbx-agent-finance-91307508",
+      "sessionKey": "agent:finance",
+      "createdAtMs": 1773209136698,
+      "lastUsedAtMs": 1773482431442,
+      "image": "openclaw-sandbox:bookworm-slim",
+      "configHash": "548ffdcf3c3f4c3ebf837e8977acb6fc7cd112410e8409af332cfc98ac89f7f4"
+    },
+    {
+      "containerName": "openclaw-sbx-agent-themis-426cae3f",
+      "sessionKey": "agent:themis",
+      "createdAtMs": 1773209242503,
+      "lastUsedAtMs": 1773482455040,
+      "image": "openclaw-sandbox:bookworm-slim",
+      "configHash": "efba334d33fe1ed08abd5810d3108bfa1d882e36fffe3d32cf532f9db2e8cb37"
+    },
+    {
+      "containerName": "openclaw-sbx-agent-prometheus-30225429",
+      "sessionKey": "agent:prometheus",
+      "createdAtMs": 1773209281239,
+      "lastUsedAtMs": 1773482463823,
+      "image": "openclaw-sandbox:bookworm-slim",
+      "configHash": "3894d116fa24388d937158ea5642f04673be5362361629210561d0aff270ffce"
+    },
+    {
+      "containerName": "openclaw-sbx-agent-qwen-nvidia-e35db61c",
+      "sessionKey": "agent:qwen-nvidia",
+      "createdAtMs": 1773209297447,
+      "lastUsedAtMs": 1773482481387,
+      "image": "openclaw-sandbox:bookworm-slim",
+      "configHash": "b6c5091acf8d7a3c798c7fb9693a0b35658d05add39c046e6a5e577d46826354"
+    },
+    {
       "containerName": "openclaw-sbx-agent-main-f331f052",
       "sessionKey": "agent:main",
-      "createdAtMs": 1772269545267,
-      "lastUsedAtMs": 1772530406391,
+      "createdAtMs": 1773208834028,
+      "lastUsedAtMs": 1773483026707,
       "image": "openclaw-sandbox:bookworm-slim",
       "configHash": "5c558f4c1d07c9030544cd02fc054f4ca3055976b66cc7f7f7629a50030bad2a"
     }

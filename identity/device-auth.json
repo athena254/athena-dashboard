@@ -1,16 +1,14 @@
 {
   "version": 1,
-  "deviceId": "fd10800a88e463a2337bd5791beb7891d826d1b1b7c424ee28c0248156a1eff9",
+  "deviceId": "77a2a61b65fa5f82a79d9b9aefb9e9d6583a7feed491ce334f30f6acbd7d1c8b",
   "tokens": {
     "operator": {
-      "token": "LwztS-Q5YbNHtxHHXdGKS1q-zGIKcdgR09ErXBrYtiI",
+      "token": "d3fkXoAKuGXQ3ji84uzsAsxtm-7C_9EZgime4itbcuo",
       "role": "operator",
       "scopes": [
-        "operator.admin",
-        "operator.approvals",
-        "operator.pairing"
+        "operator.admin"
       ],
-      "updatedAtMs": 1772384496021
+      "updatedAtMs": 1773480522058
     }
   }
 }

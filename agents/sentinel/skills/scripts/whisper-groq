@@ -1,0 +1,25 @@
+#!/bin/bash
+# Whisper Groq Transcription Tool
+
+API_KEY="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"
+MODEL=${2:-whisper-large-v3}
+
+if [ -z "$1" ]; then
+  echo "Usage: whisper-groq <audio-file> [model]"
+  echo "Models: whisper-large-v3, whisper-large-v3-turbo"
+  exit 1
+fi
+
+FILE=$1
+
+if [ ! -f "$FILE" ]; then
+  echo "Error: File not found: $FILE"
+  exit 1
+fi
+
+echo "Transcribing $FILE with $MODEL..."
+
+curl -s -X POST "https://api.groq.com/openai/v1/audio/transcriptions" \
+  -H "Authorization: Bearer $API_KEY" \
+  -F "file=@$FILE" \
+  -F "model=$MODEL" | jq -r '.text'
