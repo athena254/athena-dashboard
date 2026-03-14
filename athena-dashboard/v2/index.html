@@ -1,0 +1,751 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Athena Mission Control Dashboard</title>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <style>
+        :root {
+            --bg-primary: #0a0a0a;
+            --bg-secondary: #111111;
+            --bg-tertiary: #1a1a1a;
+            --glass-bg: rgba(255, 255, 255, 0.05);
+            --glass-border: rgba(255, 255, 255, 0.1);
+            --glass-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.37);
+            --text-primary: #e0e0e0;
+            --text-secondary: #a0a0a0;
+            --accent-blue: #00bfff;
+            --accent-green: #00ff88;
+            --accent-red: #ff3366;
+            --accent-yellow: #ffb400;
+            --border-radius: 16px;
+            --transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--bg-primary);
+            color: var(--text-primary);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        .dashboard {
+            display: flex;
+            min-height: 100vh;
+        }
+
+        /* Sidebar */
+        .sidebar {
+            width: 280px;
+            background: var(--bg-secondary);
+            border-right: 1px solid var(--glass-border);
+            padding: 2rem;
+            overflow-y: auto;
+            position: fixed;
+            height: 100vh;
+            backdrop-filter: blur(10px);
+        }
+
+        .sidebar h2 {
+            color: var(--accent-blue);
+            margin-bottom: 2rem;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .nav-item {
+            display: flex;
+            align-items: center;
+            padding: 0.75rem 1rem;
+            margin-bottom: 0.5rem;
+            border-radius: var(--border-radius);
+            text-decoration: none;
+            color: var(--text-secondary);
+            transition: var(--transition);
+        }
+
+        .nav-item:hover,
+        .nav-item.active {
+            background: var(--glass-bg);
+            color: var(--text-primary);
+            border: 1px solid var(--glass-border);
+        }
+
+        .nav-item i {
+            width: 20px;
+            margin-right: 0.75rem;
+        }
+
+        /* Main Content */
+        .main-content {
+            flex: 1;
+            margin-left: 280px;
+            padding: 2rem;
+            width: calc(100% - 280px);
+        }
+
+        /* Header */
+        .header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 2rem;
+        }
+
+        .header h1 {
+            font-size: 1.8rem;
+            font-weight: 700;
+            background: linear-gradient(to right, var(--accent-blue), var(--accent-green));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .user-info {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .user-avatar {
+            width: 40px;
+            height: 40px;
+            background: var(--glass-bg);
+            border: 1px solid var(--glass-border);
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-weight: bold;
+        }
+
+        /* Glass Card */
+        .glass-card {
+            background: var(--glass-bg);
+            border: 1px solid var(--glass-border);
+            border-radius: var(--border-radius);
+            padding: 1.5rem;
+            backdrop-filter: blur(10px);
+            box-shadow: var(--glass-shadow);
+            transition: var(--transition);
+        }
+
+        .glass-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 12px 40px 0 rgba(0, 0, 0, 0.4);
+        }
+
+        /* Resource Monitoring */
+        .resources {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1.5rem;
+            margin-bottom: 2rem;
+        }
+
+        .resource-item {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .resource-item h3 {
+            font-size: 0.9rem;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            margin-bottom: 0.5rem;
+            color: var(--text-secondary);
+        }
+
+        .resource-value {
+            font-size: 1.8rem;
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+        }
+
+        .progress-bar {
+            height: 8px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 4px;
+            overflow: hidden;
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(90deg, var(--accent-blue), var(--accent-green));
+            border-radius: 4px;
+            transition: width 1s ease;
+        }
+
+        /* Agent Grid */
+        .agents-title {
+            margin-bottom: 1.5rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .agents-title h2 {
+            font-size: 1.4rem;
+        }
+
+        .view-all {
+            color: var(--accent-blue);
+            text-decoration: none;
+            font-size: 0.9rem;
+        }
+
+        .agents-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .agent-card {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .agent-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1rem;
+        }
+
+        .agent-name {
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .agent-status {
+            padding: 0.25rem 0.75rem;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            text-transform: uppercase;
+        }
+
+        .status-online {
+            background: rgba(0, 255, 136, 0.2);
+            color: var(--accent-green);
+        }
+
+        .status-offline {
+            background: rgba(255, 51, 102, 0.2);
+            color: var(--accent-red);
+        }
+
+        .status-busy {
+            background: rgba(255, 180, 0, 0.2);
+            color: var(--accent-yellow);
+        }
+
+        .agent-metrics {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 1rem;
+        }
+
+        .metric {
+            text-align: center;
+        }
+
+        .metric-value {
+            font-size: 1.2rem;
+            font-weight: 700;
+        }
+
+        .metric-label {
+            font-size: 0.8rem;
+            color: var(--text-secondary);
+        }
+
+        .agent-tasks {
+            margin-top: auto;
+        }
+
+        .task-list {
+            list-style: none;
+        }
+
+        .task-item {
+            display: flex;
+            justify-content: space-between;
+            padding: 0.5rem 0;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        .task-item:last-child {
+            border-bottom: none;
+        }
+
+        /* Health Pulse */
+        .health-pulse {
+            position: relative;
+            height: 200px;
+            margin-bottom: 2rem;
+        }
+
+        .pulse-circle {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 150px;
+            height: 150px;
+            border-radius: 50%;
+            border: 2px solid var(--glass-border);
+            transform: translate(-50%, -50%);
+            animation: pulse 2s infinite;
+        }
+
+        .pulse-center {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 20px;
+            height: 20px;
+            background: var(--accent-blue);
+            border-radius: 50%;
+            transform: translate(-50%, -50%);
+            box-shadow: 0 0 15px 5px rgba(0, 191, 255, 0.5);
+        }
+
+        @keyframes pulse {
+            0% {
+                transform: translate(-50%, -50%) scale(0.8);
+                opacity: 0.5;
+            }
+            50% {
+                transform: translate(-50%, -50%) scale(1);
+                opacity: 0.8;
+            }
+            100% {
+                transform: translate(-50%, -50%) scale(0.8);
+                opacity: 0.5;
+            }
+        }
+
+        /* Charts */
+        .charts-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .chart-container {
+            position: relative;
+            height: 250px;
+        }
+
+        /* Responsive */
+        @media (max-width: 1024px) {
+            .sidebar {
+                width: 240px;
+            }
+            .main-content {
+                margin-left: 240px;
+                width: calc(100% - 240px);
+            }
+        }
+
+        @media (max-width: 768px) {
+            .dashboard {
+                flex-direction: column;
+            }
+            .sidebar {
+                width: 100%;
+                height: auto;
+                position: relative;
+            }
+            .main-content {
+                margin-left: 0;
+                width: 100%;
+                padding: 1rem;
+            }
+            .header {
+                flex-direction: column;
+                gap: 1rem;
+                align-items: flex-start;
+            }
+        }
+
+        /* Animations */
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .glass-card {
+            animation: fadeIn 0.6s ease-out forwards;
+        }
+
+        .glass-card:nth-child(1) { animation-delay: 0.1s; }
+        .glass-card:nth-child(2) { animation-delay: 0.2s; }
+        .glass-card:nth-child(3) { animation-delay: 0.3s; }
+        .glass-card:nth-child(4) { animation-delay: 0.4s; }
+    </style>
+</head>
+<body>
+    <div class="dashboard">
+        <!-- Sidebar -->
+        <aside class="sidebar">
+            <h2><i>🛰️</i>Athena Control</h2>
+            <nav>
+                <a href="#" class="nav-item active"><i>📊</i>Dashboard</a>
+                <a href="#" class="nav-item"><i>🤖</i>Agents</a>
+                <a href="#" class="nav-item"><i>📈</i>Analytics</a>
+                <a href="#" class="nav-item"><i>⚙️</i>Settings</a>
+                <a href="#" class="nav-item"><i>📋</i>Logs</a>
+                <a href="#" class="nav-item"><i>🔐</i>Security</a>
+            </nav>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <header class="header">
+                <h1>Athena Mission Control</h1>
+                <div class="user-info">
+                    <div class="user-avatar">AC</div>
+                    <div>
+                        <div>Agent Commander</div>
+                        <div style="font-size: 0.8rem; color: var(--text-secondary);">Online • Last sync: 2m ago</div>
+                    </div>
+                </div>
+            </header>
+
+            <!-- Resource Monitoring -->
+            <section class="resources">
+                <div class="glass-card resource-item">
+                    <h3>CPU Usage</h3>
+                    <div class="resource-value" id="cpu-usage">68%</div>
+                    <div class="progress-bar">
+                        <div class="progress-fill" style="width: 68%"></div>
+                    </div>
+                </div>
+                <div class="glass-card resource-item">
+                    <h3>Memory</h3>
+                    <div class="resource-value" id="memory-usage">4.2 / 8.0 GB</div>
+                    <div class="progress-bar">
+                        <div class="progress-fill" style="width: 52%"></div>
+                    </div>
+                </div>
+                <div class="glass-card resource-item">
+                    <h3>Disk Storage</h3>
+                    <div class="resource-value" id="disk-usage">62 GB / 120 GB</div>
+                    <div class="progress-bar">
+                        <div class="progress-fill" style="width: 52%"></div>
+                    </div>
+                </div>
+                <div class="glass-card resource-item">
+                    <h3>Network</h3>
+                    <div class="resource-value" id="network-usage">12.4 Mbps</div>
+                    <div class="progress-bar">
+                        <div class="progress-fill" style="width: 30%"></div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Health Pulse -->
+            <div class="glass-card">
+                <div class="health-pulse">
+                    <div class="pulse-circle"></div>
+                    <div class="pulse-center"></div>
+                </div>
+                <div style="text-align: center; margin-top: 1rem;">
+                    <h3>System Health</h3>
+                    <p style="color: var(--text-secondary);">All systems nominal</p>
+                </div>
+            </div>
+
+            <!-- Agent Grid -->
+            <section>
+                <div class="agents-title">
+                    <h2>Active Agents</h2>
+                    <a href="#" class="view-all">View All Agents →</a>
+                </div>
+                <div class="agents-grid">
+                    <!-- Agent Card 1 -->
+                    <div class="glass-card agent-card">
+                        <div class="agent-header">
+                            <div class="agent-name">
+                                <i>🤖</i><span>Agent Atlas</span>
+                            </div>
+                            <div class="agent-status status-online">Online</div>
+                        </div>
+                        <div class="agent-metrics">
+                            <div class="metric">
+                                <div class="metric-value">85%</div>
+                                <div class="metric-label">Utilization</div>
+                            </div>
+                            <div class="metric">
+                                <div class="metric-value">12</div>
+                                <div class="metric-label">Tasks</div>
+                            </div>
+                        </div>
+                        <div class="agent-tasks">
+                            <h4 style="color: var(--text-secondary); margin-bottom: 0.5rem;">Recent Tasks</h4>
+                            <ul class="task-list">
+                                <li class="task-item"><span>Data Analysis</span><span>✓ Complete</span></li>
+                                <li class="task-item"><span>Report Generation</span><span>⚡ Running</span></li>
+                                <li class="task-item"><span>System Scan</span><span>⏳ Pending</span></li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <!-- Agent Card 2 -->
+                    <div class="glass-card agent-card">
+                        <div class="agent-header">
+                            <div class="agent-name">
+                                <i>⚡</i><span>Agent Nova</span>
+                            </div>
+                            <div class="agent-status status-busy">Busy</div>
+                        </div>
+                        <div class="agent-metrics">
+                            <div class="metric">
+                                <div class="metric-value">92%</div>
+                                <div class="metric-label">Utilization</div>
+                            </div>
+                            <div class="metric">
+                                <div class="metric-value">7</div>
+                                <div class="metric-label">Tasks</div>
+                            </div>
+                        </div>
+                        <div class="agent-tasks">
+                            <h4 style="color: var(--text-secondary); margin-bottom: 0.5rem;">Recent Tasks</h4>
+                            <ul class="task-list">
+                                <li class="task-item"><span>Model Training</span><span>⚡ Running</span></li>
+                                <li class="task-item"><span>Optimization</span><span>✓ Complete</span></li>
+                                <li class="task-item"><span>Validation</span><span>⏳ Pending</span></li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <!-- Agent Card 3 -->
+                    <div class="glass-card agent-card">
+                        <div class="agent-header">
+                            <div class="agent-name">
+                                <i>🛡️</i><span>Agent Sentinel</span>
+                            </div>
+                            <div class="agent-status status-online">Online</div>
+                        </div>
+                        <div class="agent-metrics">
+                            <div class="metric">
+                                <div class="metric-value">45%</div>
+                                <div class="metric-label">Utilization</div>
+                            </div>
+                            <div class="metric">
+                                <div class="metric-value">3</div>
+                                <div class="metric-label">Tasks</div>
+                            </div>
+                        </div>
+                        <div class="agent-tasks">
+                            <h4 style="color: var(--text-secondary); margin-bottom: 0.5rem;">Recent Tasks</h4>
+                            <ul class="task-list">
+                                <li class="task-item"><span>Security Audit</span><span>✓ Complete</span></li>
+                                <li class="task-item"><span>Threat Scan</span><span>⚡ Running</span></li>
+                                <li class="task-item"><span>Log Review</span><span>⏳ Pending</span></li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <!-- Agent Card 4 -->
+                    <div class="glass-card agent-card">
+                        <div class="agent-header">
+                            <div class="agent-name">
+                                <i>📊</i><span>Agent Odyssey</span>
+                            </div>
+                            <div class="agent-status status-offline">Offline</div>
+                        </div>
+                        <div class="agent-metrics">
+                            <div class="metric">
+                                <div class="metric-value">0%</div>
+                                <div class="metric-label">Utilization</div>
+                            </div>
+                            <div class="metric">
+                                <div class="metric-value">0</div>
+                                <div class="metric-label">Tasks</div>
+                            </div>
+                        </div>
+                        <div class="agent-tasks">
+                            <h4 style="color: var(--text-secondary); margin-bottom: 0.5rem;">Recent Tasks</h4>
+                            <ul class="task-list">
+                                <li class="task-item"><span>Maintenance</span><span>✓ Complete</span></li>
+                                <li class="task-item"><span>Updates</span><span>⏳ Pending</span></li>
+                                <li class="task-item"><span>Backup</span><span>⏳ Pending</span></li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Charts -->
+            <section>
+                <h2 style="margin-bottom: 1.5rem;">System Performance</h2>
+                <div class="charts-grid">
+                    <div class="glass-card chart-container">
+                        <canvas id="performanceChart"></canvas>
+                    </div>
+                    <div class="glass-card chart-container">
+                        <canvas id="taskChart"></canvas>
+                    </div>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <script>
+        // Initialize Charts
+        const performanceCtx = document.getElementById('performanceChart').getContext('2d');
+        const performanceChart = new Chart(performanceCtx, {
+            type: 'line',
+            data: {
+                labels: ['00:00', '04:00', '08:00', '12:00', '16:00', '20:00'],
+                datasets: [{
+                    label: 'CPU Usage (%)',
+                    data: [45, 52, 68, 75, 62, 58],
+                    borderColor: '#00bfff',
+                    backgroundColor: 'rgba(0, 191, 255, 0.1)',
+                    tension: 0.4,
+                    fill: true
+                }, {
+                    label: 'Memory Usage (%)',
+                    data: [38, 42, 55, 60, 50, 48],
+                    borderColor: '#00ff88',
+                    backgroundColor: 'rgba(0, 255, 136, 0.1)',
+                    tension: 0.4,
+                    fill: true
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                plugins: {
+                    legend: {
+                        labels: {
+                            color: '#e0e0e0'
+                        }
+                    }
+                },
+                scales: {
+                    x: {
+                        grid: {
+                            color: 'rgba(255, 255, 255, 0.1)'
+                        },
+                        ticks: {
+                            color: '#a0a0a0'
+                        }
+                    },
+                    y: {
+                        grid: {
+                            color: 'rgba(255, 255, 255, 0.1)'
+                        },
+                        ticks: {
+                            color: '#a0a0a0'
+                        },
+                        suggestedMin: 0,
+                        suggestedMax: 100
+                    }
+                }
+            }
+        });
+
+        const taskCtx = document.getElementById('taskChart').getContext('2d');
+        const taskChart = new Chart(taskCtx, {
+            type: 'bar',
+            data: {
+                labels: ['Atlas', 'Nova', 'Sentinel', 'Odyssey'],
+                datasets: [{
+                    label: 'Completed Tasks',
+                    data: [12, 7, 3, 0],
+                    backgroundColor: [
+                        'rgba(0, 191, 255, 0.6)',
+                        'rgba(0, 255, 136, 0.6)',
+                        'rgba(255, 180, 0, 0.6)',
+                        'rgba(255, 51, 102, 0.6)'
+                    ],
+                    borderColor: [
+                        '#00bfff',
+                        '#00ff88',
+                        '#ffb400',
+                        '#ff3366'
+                    ],
+                    borderWidth: 1
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                plugins: {
+                    legend: {
+                        display: false
+                    }
+                },
+                scales: {
+                    x: {
+                        grid: {
+                            display: false
+                        },
+                        ticks: {
+                            color: '#a0a0a0'
+                        }
+                    },
+                    y: {
+                        grid: {
+                            color: 'rgba(255, 255, 255, 0.1)'
+                        },
+                        ticks: {
+                            color: '#a0a0a0'
+                        },
+                        suggestedMin: 0
+                    }
+                }
+            }
+        });
+
+        // Simulate real-time updates
+        setInterval(() => {
+            // Update resource usage
+            const cpuUsage = Math.floor(Math.random() * 30) + 50;
+            const memoryUsage = Math.floor(Math.random() * 20) + 40;
+            const diskUsage = Math.floor(Math.random() * 10) + 50;
+            const networkUsage = Math.floor(Math.random() * 20) + 10;
+
+            document.getElementById('cpu-usage').textContent = cpuUsage + '%';
+            document.getElementById('memory-usage').textContent = `${(memoryUsage * 0.08).toFixed(1)} / 8.0 GB`;
+            document.getElementById('disk-usage').textContent = `${diskUsage * 1.2} GB / 120 GB`;
+            document.getElementById('network-usage').textContent = `${networkUsage} Mbps`;
+
+            // Update progress bars
+            document.querySelectorAll('.progress-fill').forEach((bar, index) => {
+                let width;
+                if (index === 0) width = cpuUsage + '%';
+                else if (index === 1) width = memoryUsage + '%';
+                else if (index === 2) width = diskUsage + '%';
+                else width = networkUsage + '%';
+                bar.style.width = width;
+            });
+
+            // Update charts with new data (simulated)
+            performanceChart.data.datasets[0].data = performanceChart.data.datasets[0].data.slice(1);
+            performanceChart.data.datasets[0].data.push(Math.floor(Math.random() * 30) + 50);
+            performanceChart.data.datasets[1].data = performanceChart.data.datasets[1].data.slice(1);
+            performanceChart.data.datasets[1].data.push(Math.floor(Math.random() * 20) + 40);
+            performanceChart.update();
+
+            taskChart.data.datasets[0].data = taskChart.data.datasets[0].data.map(v => Math.max(0, v + Math.floor(Math.random() * 3) - 1));
+            taskChart.update();
+        }, 3000);
+    </script>
+</body>
+</html>
