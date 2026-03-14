@@ -1,0 +1,5 @@
+
+# Large files (over 100MB limit)
+memory/main.sqlite
+memory/*.sqlite
+*.sqlite

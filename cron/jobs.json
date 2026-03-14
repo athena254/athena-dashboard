@@ -1,0 +1,63 @@
+{
+  "version": 1,
+  "jobs": [
+    {
+      "id": "d8f35071-2b85-4914-bc23-24151b8eebc5",
+      "agentId": "main",
+      "name": "Daily Athena Backup to GitHub",
+      "enabled": true,
+      "notify": true,
+      "createdAtMs": 1771627026417,
+      "updatedAtMs": 1773447000020,
+      "schedule": {
+        "kind": "cron",
+        "expr": "0 0 * * *",
+        "tz": "UTC"
+      },
+      "sessionTarget": "main",
+      "wakeMode": "now",
+      "payload": {
+        "kind": "systemEvent",
+        "text": "🦉 Daily Backup — Running automated backup script now. Will commit and push all changes to github.com:athena254/Athena-backup. Standby for results."
+      },
+      "state": {
+        "nextRunAtMs": 1773532800000,
+        "lastRunAtMs": 1773446400005,
+        "lastStatus": "error",
+        "lastDurationMs": 600015,
+        "consecutiveErrors": 1,
+        "lastRunStatus": "error",
+        "lastDeliveryStatus": "not-requested",
+        "lastError": "cron: job execution timed out"
+      }
+    },
+    {
+      "id": "097c8cd0-49ab-4cf6-8407-17522986b300",
+      "name": "Stable Channel Auto Update",
+      "description": "Daily stable channel auto-update",
+      "enabled": true,
+      "createdAtMs": 1771852997117,
+      "updatedAtMs": 1773464520241,
+      "schedule": {
+        "kind": "cron",
+        "expr": "0 5 * * *",
+        "tz": "UTC"
+      },
+      "sessionTarget": "main",
+      "wakeMode": "now",
+      "payload": {
+        "kind": "systemEvent",
+        "text": "Run: openclaw update --channel stable --yes --no-restart"
+      },
+      "state": {
+        "nextRunAtMs": 1773550800000,
+        "lastRunAtMs": 1773464400005,
+        "lastRunStatus": "ok",
+        "lastStatus": "ok",
+        "lastDurationMs": 120236,
+        "lastDeliveryStatus": "not-requested",
+        "consecutiveErrors": 0
+      }
+    }
+  ]
+}

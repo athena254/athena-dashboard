@@ -1,0 +1,73 @@
+# Athena Backup - Git Ignore
+
+# === EXCLUDE THESE ===
+
+# Dependencies
+node_modules/
+.pnp/
+.pnp.js
+.pnpm/
+
+# Build Outputs
+dist/
+build/
+.out/
+coverage/
+
+# OS & Editor
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+*.swp
+*.swo
+*~
+
+# Temporary Files
+tmp/
+temp/
+*.tmp
+*.bak
+
+# Logs (excessive)
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# Cache
+.cache/
+.parcel-cache/
+.nyc_output/
+
+# Lock files (regenerated)
+*.lock
+package-lock.json
+yarn.lock
+
+# Deleted session backups (noise)
+*.deleted.*
+
+# === EXCLUDE SENSITIVE FILES ===
+# These files contain secrets and must NEVER be committed
+
+# Credentials and secrets
+openclaw.json
+credentials/
+*.env
+*.env.*
+*.pem
+*.key
+
+# External config files with secrets
+.config/
+.vercel/
+
+# Session data (may contain secrets)
+sessions/
+delivery-queue/
+
+# === INCLUDE THESE ===
+agents/
+workspace/
+memory/*.sqlite
